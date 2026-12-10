@@ -49,8 +49,8 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   }
 
   await createSession(userId);
-  // Conta nova vai direto configurar os filtros (Etapa 3); por enquanto, painel.
-  redirect("/painel");
+  // Conta nova vai direto configurar os filtros.
+  redirect("/filtros");
 }
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
