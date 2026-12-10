@@ -1,0 +1,145 @@
+[
+  {
+    "number": 8580,
+    "title": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8580",
+    "created_at": "2026-12-04T13:33:46Z",
+    "labels": [
+      {
+        "name": "Júnior"
+      },
+      {
+        "name": "CLT"
+      },
+      {
+        "name": "Alocado"
+      }
+    ],
+    "body": "## Descrição da vaga: \nEsta é uma vaga de um parceiro da plataforma Coodesh, ao candidatar-se você terá acesso as informações completas sobre a empresa e benefícios.\n\n\nFique atento ao redirecionamento que vai te levar para uma url [https://coodesh.com](https://coodesh.com/jobs/full-cycle-developer-junior-192511247?utm_source=github&utm_medium=frontendbr-vagas&modal=open) para realizar a candidatura. 👋\nEstamos contratando: **Pessoa Desenvolvedora Full Cycle**\n\nQuer fazer parte de um time que está transformando a logística por meio da tecnologia? Se você é apaixonado(a) por desenvolvimento, gos",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas"
+  },
+  {
+    "number": 8579,
+    "title": "CTO / Head de Tecnologia (Equity) na Belluarah",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8579",
+    "created_at": "2026-12-04T02:57:02Z",
+    "labels": [
+      {
+        "name": "PJ"
+      },
+      {
+        "name": "Remoto"
+      },
+      {
+        "name": "Especialista"
+      }
+    ],
+    "body": "## Nossa empresa\n\nA Belluarah Tecnologia e Serviços é uma fintech brasileira especializada em Pix parcelado sem cartão de crédito, desenvolvendo soluções financeiras digitais para consumidores e estabelecimentos comerciais.\n\nSite: https://belluarah.com\n\n## Descrição da vaga\n\nBuscamos uma liderança técnica com perfil empreendedor para integrar a estrutura societária da Belluarah.\n\nEntre as frentes de atuação da posição estão:\n\n- Evolução dos aplicativos e plataformas digitais;\n- Arquitetura e qualidade das interfaces;\n- Integração entre aplicações e APIs;\n- Segurança, desempenho e experiência d",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas"
+  },
+  {
+    "number": 8578,
+    "title": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8578",
+    "created_at": "2026-12-01T14:39:16Z",
+    "labels": [
+      {
+        "name": "Sênior"
+      },
+      {
+        "name": "PJ"
+      }
+    ],
+    "body": "## Nossa empresa\n\nA **Hause Tech** desenvolve aplicações para grandes empresas: ERP, WMS, TMS, meios de pagamento e outros sistemas de gestão. Estamos buscando uma pessoa sênior para construir soluções completas com a gente.\n\n## Descrição da vaga\n\nBuscamos um(a) Desenvolvedor(a) Full-stack Sênior para atuar na construção e evolução de produtos corporativos de missão crítica, participando desde a arquitetura e desenvolvimento até testes, documentação e sustentação em produção.\n\n### O que você vai fazer:\n- Desenvolver funcionalidades de ponta a ponta, do backend à tela\n- Escrever testes e docume",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas"
+  },
+  {
+    "number": 12508,
+    "title": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+    "html_url": "https://github.com/backend-br/vagas/issues/12508",
+    "created_at": "2026-12-09T18:59:28Z",
+    "labels": [
+      {
+        "name": "Estagiário"
+      },
+      {
+        "name": "Python"
+      },
+      {
+        "name": "Remoto"
+      },
+      {
+        "name": "Testes automatizados"
+      },
+      {
+        "name": "SQL"
+      },
+      {
+        "name": "Git"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Contrato"
+      },
+      {
+        "name": "verificada"
+      },
+      {
+        "name": "FastAPI"
+      },
+      {
+        "name": "LangChain"
+      }
+    ],
+    "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, focada em colocar agentes autônomos em produção sobre ERPs legados, APIs internas e bancos corporativos.\n\n### Site da empresa\n\nhttps://hsnlabs.ai\n\n### Descrição da vaga\n\nBuscamos **Estagiário(a) em Engenharia de IA** para atuar 100% remotamente apoiando a equipe técnica na construção de protótipos em sandbox, servidores MCP privados, scripts Python e suítes automatizadas de testes e observabilidade de agentes em produção.\n\n**O que você vai fazer na prática:**\n- Apoiar engenheiros na c",
+    "repository_url": "https://api.github.com/repos/backend-br/vagas"
+  },
+  {
+    "number": 12507,
+    "title": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+    "html_url": "https://github.com/backend-br/vagas/issues/12507",
+    "created_at": "2026-12-09T18:59:26Z",
+    "labels": [
+      {
+        "name": "PJ"
+      },
+      {
+        "name": "Júnior"
+      },
+      {
+        "name": "Python"
+      },
+      {
+        "name": "Testes automatizados"
+      },
+      {
+        "name": "PostgreSQL"
+      },
+      {
+        "name": "SQL"
+      },
+      {
+        "name": "Git"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Híbrido"
+      },
+      {
+        "name": "verificada"
+      },
+      {
+        "name": "FastAPI"
+      },
+      {
+        "name": "LangChain"
+      }
+    ],
+    "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, focada em colocar agentes autônomos em produção sobre ERPs legados, APIs internas e bancos corporativos. Nossa engenharia já impactou mais de 100 mil colaboradores corporativos e superou 1 milhão de interações em produção desde 2023.\n\n### Site da empresa\n\nhttps://hsnlabs.ai\n\n### Descrição da vaga\n\nBuscamos **AI Engineer Jr. · AI Agents** para atuar diretamente com o Founder e CPTO em projetos da hsnlabs e alocação em clientes parceiros construindo Headless Agents, servidores MCP priva",
+    "repository_url": "https://api.github.com/repos/backend-br/vagas"
+  }
+]
