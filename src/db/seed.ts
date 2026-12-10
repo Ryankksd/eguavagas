@@ -50,7 +50,7 @@ async function main() {
   });
 
   // 3. Vagas fictícias de várias fontes.
-  const jobRows: (typeof schema.jobs.$inferInsert)[] = [
+  const jobRows: Omit<typeof schema.jobs.$inferInsert, "url" | "externalId">[] = [
     { source: "gupy", title: "Estágio em Desenvolvimento Web", company: "Açaí Tech", city: "Belém", state: "PA", modality: "hibrido", level: "estagio", summary: "React, TypeScript e APIs REST. Bolsa + VT.", publishedAt: daysAgo(0) },
     { source: "gupy", title: "Estágio em Suporte de TI", company: "Banco Marajó", city: "Ananindeua", state: "PA", modality: "presencial", level: "estagio", summary: "Atendimento a usuários, redes e Windows.", publishedAt: daysAgo(0) },
     { source: "gupy", title: "Analista de QA Júnior", company: "Ver-o-Código", city: "São Paulo", state: "SP", modality: "remoto", level: "junior", summary: "Testes manuais e automatizados com Playwright.", publishedAt: daysAgo(1) },
