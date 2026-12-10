@@ -2,7 +2,7 @@
 
 > Égua, vaga nova! Rastreador de vagas de **estágio e júnior** que busca vagas toda manhã, avisa só das que combinam com você e organiza suas candidaturas num quadro Kanban.
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/Ryankksd/eguavaga/actions/workflows/ci.yml/badge.svg)](https://github.com/Ryankksd/eguavaga/actions/workflows/ci.yml)
 
 Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **PostgreSQL + Drizzle**, **Tailwind** e **PWA**. Mobile-first, instalável no celular, multiusuário e em português.
 
@@ -111,7 +111,7 @@ drizzle/             migrações SQL versionadas
 Pré-requisito: **Node.js 22+**. Não precisa instalar Postgres, porque o app usa o **PGlite**, um Postgres que roda dentro do Node e salva os dados na pasta `.pglite/`.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/eguavaga.git
+git clone https://github.com/Ryankksd/eguavaga.git
 cd eguavaga
 npm install
 cp .env.example .env      # no Windows: copy .env.example .env
