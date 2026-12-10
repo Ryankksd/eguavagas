@@ -9,7 +9,22 @@ import { type JobSourceAdapter, type NormalizedJob, SUMMARY_MAX_LENGTH } from ".
  * Repositórios de vagas da comunidade brasileira no GitHub.
  * Cada vaga é uma issue; as labels dizem nível e modalidade.
  */
-export const GITHUB_REPOS = ["frontendbr/vagas", "backend-br/vagas", "react-brasil/vagas", "qa-brasil/vagas"];
+export const GITHUB_REPOS = [
+  // Conferidos em 10/12/2026: existem, estão ativos e têm vagas abertas.
+  "frontendbr/vagas",
+  "backend-br/vagas",
+  "react-brasil/vagas",
+  "qa-brasil/vagas",
+  "soujava/vagas-java",
+  "phpdevbr/vagas",
+  "datascience-br/vagas",
+  "androiddevbr/vagas",
+  "CocoaHeadsBrasil/vagas",
+  "flutterbr/vagas",
+  "dotnetdevbr/vagas",
+  "vuejs-br/vagas",
+  "uxbrasil/vagas",
+];
 const DAYS_BACK = 7;
 
 export type GithubIssue = {
