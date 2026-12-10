@@ -1,0 +1,36 @@
+{
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "count": 2,
+  "results": [
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "4511223344",
+      "title": "<strong>Estágio</strong> em Desenvolvimento Web",
+      "description": "Vaga presencial em Belém. Atividades com <strong>React</strong> e APIs REST&hellip;",
+      "created": "2026-12-09T10:15:00Z",
+      "redirect_url": "https://www.adzuna.com.br/details/4511223344",
+      "contract_time": "full_time",
+      "company": { "__CLASS__": "Adzuna::API::Response::Company", "display_name": "Açaí Tech" },
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Belém, Pará",
+        "area": ["Brasil", "Pará", "Belém"]
+      },
+      "category": { "__CLASS__": "Adzuna::API::Response::Category", "label": "Vagas em TI", "tag": "it-jobs" }
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "4511223355",
+      "title": "Desenvolvedor Júnior Node.js",
+      "description": "Trabalho 100% remoto, time distribuído.",
+      "created": "2026-12-08T18:00:00Z",
+      "redirect_url": "https://www.adzuna.com.br/details/4511223355",
+      "company": { "__CLASS__": "Adzuna::API::Response::Company", "display_name": "Tucupi Labs" },
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "São Paulo",
+        "area": ["Brasil", "São Paulo"]
+      }
+    }
+  ]
+}
