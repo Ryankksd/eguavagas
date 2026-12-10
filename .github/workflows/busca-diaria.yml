@@ -1,0 +1,21 @@
+# Alternativa ao Vercel Cron: o GitHub chama a rota da busca diária.
+# Configure em Settings > Secrets and variables > Actions:
+#   APP_URL      -> ex.: https://eguavaga.vercel.app
+#   CRON_SECRET  -> o mesmo valor configurado na Vercel
+name: Busca diária de vagas
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10h UTC = 7h em Brasília
+  workflow_dispatch: # permite rodar na mão pela aba Actions
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CRON_VIA_GITHUB == 'true' }}
+    steps:
+      - name: Chamar /api/cron/diario
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 300 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/cron/diario"
