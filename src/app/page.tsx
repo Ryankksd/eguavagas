@@ -75,7 +75,7 @@ export default function Home() {
           <Link href="/entrar" className={buttonClass("ghost")}>
             Entrar
           </Link>
-          <Link href="/cadastro" className={buttonClass("primary", "hidden sm:inline-flex")}>
+          <Link href="/cadastro" className={buttonClass("primary", "max-sm:hidden")}>
             Criar conta
           </Link>
           <ThemeToggle />

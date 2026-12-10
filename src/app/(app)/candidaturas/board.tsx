@@ -45,7 +45,7 @@ export function Board({ applications }: { applications: BoardItem[] }) {
     <>
       {/* ---------- Celular ---------- */}
       <div className="md:hidden">
-        <div role="tablist" aria-label="Etapas" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3">
+        <div role="tablist" aria-label="Etapas" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
           {APPLICATION_STAGES.map((stage) => (
             <button
               key={stage}

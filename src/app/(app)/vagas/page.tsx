@@ -75,7 +75,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/vagas">) {
       )}
 
       {/* Abas */}
-      <nav aria-label="Situação das vagas" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <nav aria-label="Situação das vagas" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {JOB_TABS.map((tab) => (
           <Link
             key={tab}

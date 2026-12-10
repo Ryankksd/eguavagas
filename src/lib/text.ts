@@ -31,6 +31,8 @@ export function stripHtml(html: string): string {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
+    // Tag cortada no fim (texto truncado pela API): "... <p dir="ltr" sty"
+    .replace(/<[a-z/!][^>]*$/i, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")

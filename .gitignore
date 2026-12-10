@@ -43,3 +43,10 @@ next-env.d.ts
 
 # banco local embutido (PGlite)
 /.pglite
+
+# testes
+/.vitest
+/test-results
+/playwright-report
+/blob-report
+/.pglite-e2e
