@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sem internet · ÉguaVaga</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, Arial, sans-serif;
+        background: #fafaf9;
+        color: #1c1917;
+        text-align: center;
+        padding: 24px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0c0a09; color: #f5f5f4; }
+      }
+      h1 { color: #7c3aed; }
+      button {
+        margin-top: 16px;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 12px;
+        background: #7c3aed;
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Égua, caiu a internet! 📡</h1>
+      <p>Assim que a conexão voltar, suas vagas estarão aqui.</p>
+      <button onclick="location.reload()">Tentar de novo</button>
+    </main>
+  </body>
+</html>

@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@next/env": "^16.5.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
