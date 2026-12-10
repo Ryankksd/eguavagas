@@ -89,7 +89,11 @@ export const userFilters = pgTable("user_filters", {
   modalities: modalityEnum("modalities").array().notNull().default([]),
   /** Cidades aceitas para vagas presenciais/híbridas. Remotas passam sempre. */
   cities: text("cities").array().notNull().default([]),
-  sources: jobSourceEnum("sources").array().notNull().default([]),
+  /**
+   * Fontes escolhidas. Guardadas como texto (não enum) para que fontes novas
+   * possam ser ligadas para todos numa migração; o Zod valida os valores.
+   */
+  sources: text("sources").array().$type<JobSource[]>().notNull().default([]),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

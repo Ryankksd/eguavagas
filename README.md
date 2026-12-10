@@ -24,7 +24,11 @@ Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **P
 
 ## ✨ Funcionalidades
 
-- **Busca automática diária** (≈7h de Brasília) na **Gupy** e em repositórios de vagas da comunidade no **GitHub** (frontendbr, backend-br, react-brasil, qa-brasil). Só APIs públicas, nada de scraping.
+- **Busca automática diária** (≈7h de Brasília) em 4 fontes, só com APIs públicas e oficiais (nada de scraping):
+  - **Gupy**, o maior portal de vagas do Brasil;
+  - **13 repositórios de vagas** das comunidades tech no **GitHub** (front-end, back-end, Java, PHP, dados, mobile, QA, UX…);
+  - **Sites das empresas**: páginas de carreira de VTEX, Stone, C6 Bank, Inter, XP, BTG, EBANX, QuintoAndar, Wellhub, CI&T e outras, via APIs públicas do **Greenhouse** e do **Lever**;
+  - **Adzuna** (opcional, chave grátis), que junta vagas de vários sites de emprego.
 - **Filtros por pessoa**: palavras-chave, palavras a excluir, nível (estágio/júnior/trainee), modalidade, cidades aceitas para presencial/híbrido (remoto passa sempre) e fontes.
 - Ao salvar os filtros, **já mostra as vagas dos últimos 7 dias** que combinam.
 - **Notificações**: push no celular (Web Push), **e-mail diário** com o resumo (desligável) e aba **"Novas"**.
@@ -205,7 +209,13 @@ Tudo tem plano gratuito. Passo a passo:
    - `EMAIL_FROM="ÉguaVaga <onboarding@resend.dev>"`
 3. Sem domínio próprio, o remetente de teste só entrega para o e-mail da sua conta Resend. Para mandar para outras pessoas, verifique um domínio em **Domains**.
 
-### 4. Push: chaves VAPID (opcional)
+### 4. Mais vagas: Adzuna (opcional)
+
+1. Crie a conta grátis em [developer.adzuna.com](https://developer.adzuna.com) (menu **Register**).
+2. Copie o **Application ID** e a **Application Key** do painel.
+3. Na Vercel, adicione `ADZUNA_APP_ID` e `ADZUNA_APP_KEY` e faça **Redeploy**. A fonte "Adzuna" se liga sozinha nos filtros.
+
+### 5. Push: chaves VAPID (opcional)
 
 ```bash
 npx web-push generate-vapid-keys
@@ -231,6 +241,9 @@ O workflow `.github/workflows/busca-diaria.yml` chama a rota de busca. Para usá
 ## 🧠 Decisões técnicas
 
 - **Só APIs públicas.** A Gupy tem um endpoint público de busca (`portal.gupy.io/api/job-search/jobs`) e os repositórios de vagas usam a API de Issues do GitHub, com as **labels** (Júnior, Estágio, Remoto…) servindo de dados estruturados. Nada de scraping de LinkedIn ou Indeed, que viola os termos de uso.
+- **Por que não tem LinkedIn?** O LinkedIn não tem API pública de vagas e proíbe scraping nos termos de uso. Em vez disso, o app usa as APIs que as próprias empresas publicam para divulgar vagas (Greenhouse e Lever) e um agregador com API oficial (Adzuna).
+- **Sites das empresas com filtro de país e de data.** As páginas de carreira listam vagas do mundo todo e vagas abertas há anos; o app só guarda as do Brasil e publicadas nos últimos 30 dias.
+- **Adzuna com atribuição.** Os termos permitem o uso para busca pessoal de emprego desde que cada vaga mostre "Adzuna" com link para o site deles, e o card da vaga faz isso.
 - **Remotive vem desligada.** Os termos deles proíbem mostrar as vagas atrás de cadastro, e o app exige login. O código existe e está testado, mas só liga com `REMOTIVE_ENABLED=true`.
 - **Cada fonte é um "adaptador"** com a mesma interface: `fetch` retorna `NormalizedJob[]`. Para adicionar uma fonte, basta criar um arquivo novo. O normalizador é uma **função pura** testada com respostas reais salvas, então os testes não dependem de internet.
 - **Uma fonte quebrada não derruba a busca.** O app usa `Promise.allSettled`, e o erro de cada fonte vai para o log da execução (`cron_runs.errors`).

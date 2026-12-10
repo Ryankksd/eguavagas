@@ -1,6 +1,6 @@
 import { Badge, buttonClass, Card } from "@/components/ui";
 import type { UserJob } from "@/lib/data/jobs";
-import { LEVEL_LABELS, MODALITY_LABELS, SOURCE_LABELS } from "@/lib/domain";
+import { ADZUNA_ATTRIBUTION_URL, LEVEL_LABELS, MODALITY_LABELS, SOURCE_LABELS } from "@/lib/domain";
 import { formatDate } from "@/lib/format";
 import { jobAction } from "./actions";
 import { SubmitButton } from "@/components/submit-button";
@@ -15,7 +15,14 @@ export function JobCard({ job }: { job: UserJob }) {
         {job.status === "nova" && <Badge className="border-accent bg-accent/15 font-bold text-accent">Nova</Badge>}
         {job.status === "salva" && <Badge>🔖 Salva</Badge>}
         {job.status === "candidatada" && <Badge>📨 Candidatei</Badge>}
-        <Badge>{SOURCE_LABELS[job.source]}</Badge>
+        {job.source === "adzuna" ? (
+          // Exigência dos termos da Adzuna: o nome "Adzuna" com link para o site deles.
+          <a href={ADZUNA_ATTRIBUTION_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+            <Badge>Vagas por Adzuna</Badge>
+          </a>
+        ) : (
+          <Badge>{SOURCE_LABELS[job.source]}</Badge>
+        )}
         {job.level !== "outro" && <Badge>{LEVEL_LABELS[job.level]}</Badge>}
         {job.modality && <Badge>{MODALITY_LABELS[job.modality]}</Badge>}
       </div>

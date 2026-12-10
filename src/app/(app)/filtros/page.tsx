@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth/session";
 import { DEFAULT_FILTERS, getFilters } from "@/lib/data/filters";
-import { features } from "@/lib/env";
+import { JOB_SOURCES } from "@/lib/domain";
+import { isSourceAvailable } from "@/lib/sources";
 import { FiltersForm } from "./filters-form";
 
 export const metadata: Metadata = { title: "Filtros" };
@@ -20,7 +21,10 @@ export default async function FiltersPage() {
             : "Primeiro passo: diga que tipo de vaga você procura. Já deixamos sugestões preenchidas."}
         </p>
       </div>
-      <FiltersForm initial={saved ?? DEFAULT_FILTERS} remotiveAvailable={features.remotive} />
+      <FiltersForm
+        initial={saved ?? DEFAULT_FILTERS}
+        unavailableSources={JOB_SOURCES.filter((s) => !isSourceAvailable(s))}
+      />
     </div>
   );
 }

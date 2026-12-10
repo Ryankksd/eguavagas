@@ -22,7 +22,13 @@ export type DigestJob = {
 
 export type DigestEmail = { subject: string; html: string; text: string };
 
-const SOURCE_NAMES: Record<JobSource, string> = { gupy: "Gupy", github: "GitHub", remotive: "Remotive" };
+const SOURCE_NAMES: Record<JobSource, string> = {
+  gupy: "Gupy",
+  github: "GitHub",
+  empresas: "Site da empresa",
+  adzuna: "Adzuna",
+  remotive: "Remotive",
+};
 
 /** Escapa caracteres especiais para nenhum título de vaga "quebrar" (ou injetar) HTML no e-mail. */
 export function escapeHtml(text: string): string {

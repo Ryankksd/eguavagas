@@ -10,7 +10,7 @@ export const DEFAULT_FILTERS: MatchFilters = {
   levels: ["estagio", "junior", "trainee"],
   modalities: ["remoto", "hibrido", "presencial"],
   cities: [],
-  sources: ["gupy", "github"],
+  sources: ["gupy", "github", "empresas", "adzuna"],
 };
 
 /** Filtros salvos do usuário, ou null se ele ainda não configurou. */

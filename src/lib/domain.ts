@@ -4,7 +4,7 @@
  * componentes do navegador sem levar o código do banco junto.
  */
 
-export const JOB_SOURCES = ["gupy", "github", "remotive"] as const;
+export const JOB_SOURCES = ["gupy", "github", "empresas", "adzuna", "remotive"] as const;
 export const JOB_LEVELS = ["estagio", "junior", "trainee", "outro"] as const;
 export const MODALITIES = ["remoto", "hibrido", "presencial"] as const;
 export const APPLICATION_STAGES = [
@@ -26,8 +26,13 @@ export type MatchStatus = (typeof MATCH_STATUSES)[number];
 export const SOURCE_LABELS: Record<JobSource, string> = {
   gupy: "Gupy",
   github: "GitHub",
+  empresas: "Site da empresa",
+  adzuna: "Adzuna",
   remotive: "Remotive",
 };
+
+/** Os termos da Adzuna exigem o nome "Adzuna" com link para o site deles em cada vaga. */
+export const ADZUNA_ATTRIBUTION_URL = "https://www.adzuna.com.br";
 
 export const LEVEL_LABELS: Record<JobLevel, string> = {
   estagio: "Estágio",

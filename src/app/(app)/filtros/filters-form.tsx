@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { Button, Card, Field, inputClass } from "@/components/ui";
-import { JOB_SOURCES, type JobLevel, MODALITY_LABELS, type Modality } from "@/lib/domain";
+import { JOB_SOURCES, type JobLevel, type JobSource, MODALITY_LABELS, type Modality } from "@/lib/domain";
 import type { MatchFilters } from "@/lib/matching";
 import { saveFiltersAction } from "./actions";
 
@@ -14,7 +14,9 @@ const LEVEL_OPTIONS: { value: JobLevel; label: string }[] = [
 
 const SOURCE_INFO: Record<(typeof JOB_SOURCES)[number], { label: string; hint: string }> = {
   gupy: { label: "Gupy", hint: "Maior portal de vagas do Brasil" },
-  github: { label: "GitHub", hint: "Repositórios de vagas da comunidade tech" },
+  github: { label: "GitHub", hint: "Repositórios de vagas das comunidades tech brasileiras" },
+  empresas: { label: "Sites das empresas", hint: "Direto da página de carreira de VTEX, Stone, C6, XP, CI&T e outras" },
+  adzuna: { label: "Adzuna", hint: "Junta vagas de vários sites de emprego do Brasil" },
   remotive: { label: "Remotive", hint: "Vagas remotas internacionais (em inglês)" },
 };
 
@@ -64,7 +66,14 @@ function CheckboxGroup<T extends string>({
   );
 }
 
-export function FiltersForm({ initial, remotiveAvailable }: { initial: MatchFilters; remotiveAvailable: boolean }) {
+export function FiltersForm({
+  initial,
+  unavailableSources,
+}: {
+  initial: MatchFilters;
+  /** Fontes que precisam de configuração que este servidor ainda não tem. */
+  unavailableSources: JobSource[];
+}) {
   const [state, action, pending] = useActionState(saveFiltersAction, {});
   const errors = state.fieldErrors ?? {};
 
@@ -121,8 +130,8 @@ export function FiltersForm({ initial, remotiveAvailable }: { initial: MatchFilt
           options={JOB_SOURCES.map((s) => ({
             value: s,
             label: SOURCE_INFO[s].label,
-            hint: s === "remotive" && !remotiveAvailable ? "Desligada neste servidor" : SOURCE_INFO[s].hint,
-            disabled: s === "remotive" && !remotiveAvailable,
+            hint: unavailableSources.includes(s) ? "Desligada neste servidor" : SOURCE_INFO[s].hint,
+            disabled: unavailableSources.includes(s),
           }))}
           defaultValues={initial.sources}
           errors={errors.sources}

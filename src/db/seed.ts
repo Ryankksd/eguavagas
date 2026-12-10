@@ -46,7 +46,7 @@ async function main() {
     levels: ["estagio", "junior", "trainee"],
     modalities: ["remoto", "hibrido", "presencial"],
     cities: ["Belém", "Ananindeua"],
-    sources: ["gupy", "github", "remotive"],
+    sources: ["gupy", "github", "empresas", "adzuna"],
   });
 
   // 3. Vagas fictícias de várias fontes.

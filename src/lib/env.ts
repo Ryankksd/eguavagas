@@ -37,6 +37,10 @@ const envSchema = z.object({
   /** A Remotive proíbe exibir vagas atrás de cadastro; por isso vem desligada. */
   REMOTIVE_ENABLED: booleanFlag,
 
+  /** Adzuna (opcional): chave grátis em developer.adzuna.com. Sem ela, a fonte fica desligada. */
+  ADZUNA_APP_ID: optionalString,
+  ADZUNA_APP_KEY: optionalString,
+
   /** E-mail (Resend). Sem a chave, o resumo por e-mail fica desligado. */
   RESEND_API_KEY: optionalString,
   EMAIL_FROM: optionalString,
@@ -54,4 +58,5 @@ export const features = {
   email: Boolean(env.RESEND_API_KEY && env.EMAIL_FROM),
   push: Boolean(env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY),
   remotive: env.REMOTIVE_ENABLED,
+  adzuna: Boolean(env.ADZUNA_APP_ID && env.ADZUNA_APP_KEY),
 };
