@@ -1,4 +1,4 @@
-import type { JobSource } from "@/db/schema";
+import type { JobSource } from "@/lib/domain";
 import { features } from "@/lib/env";
 import { githubSource } from "./github";
 import { gupySource } from "./gupy";
@@ -12,11 +12,7 @@ export const ALL_SOURCES: Record<JobSource, JobSourceAdapter> = {
   remotive: remotiveSource,
 };
 
-export const SOURCE_LABELS: Record<JobSource, string> = {
-  gupy: "Gupy",
-  github: "GitHub",
-  remotive: "Remotive",
-};
+export { SOURCE_LABELS } from "@/lib/domain";
 
 /** Fontes ligadas neste ambiente (a Remotive depende de REMOTIVE_ENABLED). */
 export function enabledSources(): JobSourceAdapter[] {

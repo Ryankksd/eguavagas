@@ -17,23 +17,20 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import {
+  APPLICATION_STAGES,
+  JOB_LEVELS,
+  JOB_SOURCES,
+  MATCH_STATUSES,
+  MODALITIES,
+  type JobSource,
+} from "../lib/domain";
+
+export * from "../lib/domain";
 
 // ---------------------------------------------------------------------------
 // Enums: valores fixos validados pelo próprio Postgres
 // ---------------------------------------------------------------------------
-
-export const JOB_SOURCES = ["gupy", "github", "remotive"] as const;
-export const JOB_LEVELS = ["estagio", "junior", "trainee", "outro"] as const;
-export const MODALITIES = ["remoto", "hibrido", "presencial"] as const;
-export const APPLICATION_STAGES = [
-  "salva",
-  "candidatei",
-  "entrevista",
-  "teste_tecnico",
-  "aprovado",
-  "nao_rolou",
-] as const;
-export const MATCH_STATUSES = ["nova", "salva", "candidatada", "descartada"] as const;
 
 export const jobSourceEnum = pgEnum("job_source", JOB_SOURCES);
 export const jobLevelEnum = pgEnum("job_level", JOB_LEVELS);
@@ -41,11 +38,6 @@ export const modalityEnum = pgEnum("modality", MODALITIES);
 export const applicationStageEnum = pgEnum("application_stage", APPLICATION_STAGES);
 export const matchStatusEnum = pgEnum("match_status", MATCH_STATUSES);
 
-export type JobSource = (typeof JOB_SOURCES)[number];
-export type JobLevel = (typeof JOB_LEVELS)[number];
-export type Modality = (typeof MODALITIES)[number];
-export type ApplicationStage = (typeof APPLICATION_STAGES)[number];
-export type MatchStatus = (typeof MATCH_STATUSES)[number];
 
 /** Colunas de data padrão. `withTimezone` evita confusão de fuso (Brasília x UTC). */
 const createdAt = timestamp("created_at", { withTimezone: true }).notNull().defaultNow();

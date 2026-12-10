@@ -1,4 +1,4 @@
-import type { JobLevel, JobSource, Modality } from "@/db/schema";
+import type { JobLevel, JobSource, Modality } from "@/lib/domain";
 
 /**
  * Formato padrão de vaga. Cada fonte converte a resposta da sua API para

@@ -1,4 +1,4 @@
-import type { JobLevel, Modality } from "@/db/schema";
+import type { JobLevel, Modality } from "@/lib/domain";
 import { env } from "@/lib/env";
 import { normalizeText, stripMarkdown, truncate } from "@/lib/text";
 import { detectLevel, detectModality } from "./detect";

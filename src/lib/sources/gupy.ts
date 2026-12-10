@@ -1,4 +1,4 @@
-import type { JobLevel, Modality } from "@/db/schema";
+import type { JobLevel, Modality } from "@/lib/domain";
 import { stripHtml, truncate } from "@/lib/text";
 import { detectLevel, detectModality } from "./detect";
 import { fetchJson } from "./http";

@@ -1,4 +1,4 @@
-import type { JobLevel, Modality } from "@/db/schema";
+import type { JobLevel, Modality } from "@/lib/domain";
 import { normalizeText } from "@/lib/text";
 
 /**
@@ -37,16 +37,5 @@ export function detectModality(...texts: (string | null | undefined)[]): Modalit
   return null;
 }
 
-// Rótulos em português para mostrar na tela.
-export const LEVEL_LABELS: Record<JobLevel, string> = {
-  estagio: "Estágio",
-  junior: "Júnior",
-  trainee: "Trainee",
-  outro: "Outro",
-};
 
-export const MODALITY_LABELS: Record<Modality, string> = {
-  remoto: "Remoto",
-  hibrido: "Híbrido",
-  presencial: "Presencial",
-};
+export { LEVEL_LABELS, MODALITY_LABELS } from "@/lib/domain";

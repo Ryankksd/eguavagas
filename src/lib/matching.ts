@@ -1,4 +1,4 @@
-import type { JobLevel, JobSource, Modality } from "@/db/schema";
+import type { JobLevel, JobSource, Modality } from "@/lib/domain";
 import { containsWord, normalizeText } from "@/lib/text";
 
 /**
