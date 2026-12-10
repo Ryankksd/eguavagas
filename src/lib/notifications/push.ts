@@ -1,6 +1,6 @@
 import "server-only";
 import { eq } from "drizzle-orm";
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import { siteConfig } from "@/config/site";
 import { db } from "@/db";
 import { pushSubscriptions } from "@/db/schema";
@@ -12,7 +12,7 @@ export type PushPayload = { title: string; body: string; url: string };
 let configured = false;
 function configure() {
   if (configured) return;
-  webpush.setVapidDetails(
+  setVapidDetails(
     env.VAPID_SUBJECT ?? `mailto:contato@${new URL(siteConfig.url).hostname}`,
     env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
     env.VAPID_PRIVATE_KEY!,
@@ -35,7 +35,7 @@ export async function sendPushToUser(userId: string, payload: PushPayload): Prom
   await Promise.all(
     subscriptions.map(async (sub) => {
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
           JSON.stringify(payload),
           { TTL: 60 * 60 * 12 }, // se o celular estiver offline, tenta entregar por até 12h

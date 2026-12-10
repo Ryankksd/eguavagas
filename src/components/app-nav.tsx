@@ -12,14 +12,24 @@ export const NAV_ITEMS = [
   { href: "/configuracoes", label: "Ajustes", icon: "⚙️" },
 ] as const;
 
-function useIsActive() {
-  const pathname = usePathname();
-  return (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+const isActiveIn = (pathname: string) => (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+/*
+ * O caminho atual (usePathname) só é conhecido na hora da requisição. Por isso
+ * cada menu tem uma versão "base" sem item ativo, usada como fallback do
+ * <Suspense> no layout, e a versão completa que destaca a página atual.
+ */
+export function DesktopNav() {
+  return <DesktopNavBase pathname={usePathname()} />;
+}
+
+export function MobileTabBar() {
+  return <MobileTabBarBase pathname={usePathname()} />;
 }
 
 /** Menu do topo, só no computador. */
-export function DesktopNav() {
-  const isActive = useIsActive();
+export function DesktopNavBase({ pathname }: { pathname: string }) {
+  const isActive = isActiveIn(pathname);
   return (
     <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">
       {NAV_ITEMS.map((item) => (
@@ -40,8 +50,8 @@ export function DesktopNav() {
 }
 
 /** Barra de abas fixa embaixo, só no celular (fácil de alcançar com o polegar). */
-export function MobileTabBar() {
-  const isActive = useIsActive();
+export function MobileTabBarBase({ pathname }: { pathname: string }) {
+  const isActive = isActiveIn(pathname);
   return (
     <nav
       aria-label="Principal"

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { DesktopNav, MobileTabBar } from "@/components/app-nav";
+import { DesktopNav, DesktopNavBase, MobileTabBar, MobileTabBarBase } from "@/components/app-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { siteConfig } from "@/config/site";
 import { logout } from "@/lib/auth/actions";
@@ -18,7 +18,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Link href="/painel" className="text-lg font-extrabold text-brand">
             {siteConfig.name}
           </Link>
-          <DesktopNav />
+          <Suspense fallback={<DesktopNavBase pathname="" />}>
+            <DesktopNav />
+          </Suspense>
           <div className="flex items-center gap-2">
             <Suspense>
               <UserMenu />
@@ -28,7 +30,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
-      <MobileTabBar />
+      <Suspense fallback={<MobileTabBarBase pathname="" />}>
+        <MobileTabBar />
+      </Suspense>
     </div>
   );
 }
