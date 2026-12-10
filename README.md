@@ -3,6 +3,7 @@
 > Égua, vaga nova! Rastreador de vagas de **estágio e júnior** que busca vagas toda manhã, avisa só das que combinam com você e organiza suas candidaturas num quadro Kanban.
 
 [![CI](https://github.com/Ryankksd/eguavaga/actions/workflows/ci.yml/badge.svg)](https://github.com/Ryankksd/eguavaga/actions/workflows/ci.yml)
+**[⬇️ Baixar a última versão (.zip)](https://github.com/Ryankksd/eguavaga/releases/latest)**
 
 Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **PostgreSQL + Drizzle**, **Tailwind** e **PWA**. Mobile-first, instalável no celular, multiusuário e em português.
 
