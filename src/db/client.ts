@@ -20,7 +20,8 @@ import postgres from "postgres";
 import { env } from "@/lib/env";
 import * as schema from "./schema";
 
-export const LOCAL_DB_DIR = ".pglite";
+/** Pasta do banco local. Os testes E2E usam outra pasta para não mexer nos seus dados. */
+export const LOCAL_DB_DIR = process.env.PGLITE_DIR || ".pglite";
 
 export type Database = PostgresJsDatabase<typeof schema>;
 

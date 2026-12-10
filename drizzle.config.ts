@@ -11,7 +11,7 @@ export default defineConfig({
   out: "./drizzle",
   dialect: "postgresql",
   // Sem DATABASE_URL, o drizzle-kit (studio) usa o banco local PGlite.
-  ...(url ? { dbCredentials: { url } } : { driver: "pglite", dbCredentials: { url: "./.pglite" } }),
+  ...(url ? { dbCredentials: { url } } : { driver: "pglite", dbCredentials: { url: process.env.PGLITE_DIR || "./.pglite" } }),
   strict: true,
   verbose: true,
 });
