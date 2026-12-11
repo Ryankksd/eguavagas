@@ -1,13 +1,13 @@
 /*
- * Service worker do ÉguaVaga.
+ * Service worker do ÉguaVagas.
  *
  * Um service worker é um script que o navegador roda "por trás" do site,
  * mesmo com a aba fechada. Aqui ele faz duas coisas:
- *  1. recebe as notificações push e mostra no celular;
- *  2. mostra uma página "sem internet" quando o app é aberto offline.
+ *  1. recebe as notificações push e mostra na tela;
+ *  2. mostra uma página "sem internet" quando o site é aberto sem internet.
  */
 
-const CACHE = "eguavaga-v1";
+const CACHE = "eguavagas-v1";
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
 
 // Chegou um push do servidor: mostra a notificação.
 self.addEventListener("push", (event) => {
-  let data = { title: "ÉguaVaga", body: "Tem vaga nova pra você!", url: "/vagas" };
+  let data = { title: "ÉguaVagas", body: "Tem vaga nova pra você!", url: "/vagas" };
   try {
     data = { ...data, ...event.data.json() };
   } catch {
@@ -50,7 +50,7 @@ self.addEventListener("push", (event) => {
   );
 });
 
-// Tocou na notificação: abre (ou foca) o app na página de vagas.
+// Tocou na notificação: abre (ou foca) o site na página de vagas.
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const url = new URL(event.notification.data?.url ?? "/vagas", self.location.origin).href;

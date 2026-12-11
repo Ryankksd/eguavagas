@@ -25,5 +25,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Não roda em APIs, arquivos estáticos, service worker e ícones.
-  matcher: ["/((?!api|_next/static|_next/image|sw.js|manifest.webmanifest|icons|favicon.ico).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|sw.js|offline.html|icons|favicon.ico).*)"],
 };

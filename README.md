@@ -1,11 +1,11 @@
-# ÉguaVaga 💜
+# ÉguaVagas 💜
 
 > Égua, vaga nova! Rastreador de vagas de **estágio e júnior** que busca vagas toda manhã, avisa só das que combinam com você e organiza suas candidaturas num quadro Kanban.
 
-[![CI](https://github.com/Ryankksd/eguavaga/actions/workflows/ci.yml/badge.svg)](https://github.com/Ryankksd/eguavaga/actions/workflows/ci.yml)
-**[⬇️ Baixar a última versão (.zip)](https://github.com/Ryankksd/eguavaga/releases/latest)**
+[![CI](https://github.com/Ryankksd/eguavagas/actions/workflows/ci.yml/badge.svg)](https://github.com/Ryankksd/eguavagas/actions/workflows/ci.yml)
+**[⬇️ Baixar a última versão (.zip)](https://github.com/Ryankksd/eguavagas/releases/latest)**
 
-Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **PostgreSQL + Drizzle**, **Tailwind** e **PWA**. Mobile-first, instalável no celular, multiusuário e em português.
+Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **PostgreSQL + Drizzle**, **Tailwind**. É um site responsivo: funciona no computador, no tablet e no celular, direto no navegador, sem instalar nada. Multiusuário e em português.
 
 | Computador | Celular |
 | --- | --- |
@@ -31,14 +31,14 @@ Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **P
   - **Adzuna** (opcional, chave grátis), que junta vagas de vários sites de emprego.
 - **Filtros por pessoa**: palavras-chave, palavras a excluir, nível (estágio/júnior/trainee), modalidade, cidades aceitas para presencial/híbrido (remoto passa sempre) e fontes.
 - Ao salvar os filtros, **já mostra as vagas dos últimos 7 dias** que combinam.
-- **Notificações**: push no celular (Web Push), **e-mail diário** com o resumo (desligável) e aba **"Novas"**.
+- **Notificações**: push no navegador (Web Push, no computador ou no celular), **e-mail diário** com o resumo (desligável) e aba **"Novas"**.
 - **Lista de vagas** com selo "Nova", fonte, empresa, modalidade, nível e data, e as ações *Abrir*, *Salvar*, *Já me candidatei* e *Descartar*. Tem filtros rápidos.
 - **Quadro Kanban**: Salvas → Candidatei → Entrevista → Teste técnico → Aprovado → Não rolou.
   - No computador você **arrasta e solta** os cards.
   - No celular há abas por etapa e um seletor para mudar de etapa.
 - **Detalhe da candidatura**: salário, contato do recrutador, próxima etapa com data, anotações e **linha do tempo**. Dá para criar candidaturas manuais e **exportar CSV**.
 - **Painel**: vagas novas hoje, total de candidaturas, entrevistas, **taxa de resposta**, funil, próximos compromissos e horário da última busca.
-- **PWA**: instala na tela inicial, abre em tela cheia e tem página offline.
+- **Responsivo**: o mesmo site se ajusta a qualquer tela e mostra uma página amigável quando a internet cai.
 - **Tema claro e escuro**, com cadastro e login por e-mail/senha.
 
 ## 🧰 Tecnologias
@@ -106,18 +106,18 @@ src/
     data/            consultas ao banco (sempre filtradas pelo usuário)
     auth/            senha, sessão, actions de login/cadastro
   db/                schema, conexão, migração, seed
-  config/site.ts     nome e textos do app (trocar o nome = mudar só aqui)
+  config/site.ts     nome e textos do site (trocar o nome = mudar só aqui)
 e2e/                 testes Playwright
 drizzle/             migrações SQL versionadas
 ```
 
 ## 🚀 Rodando localmente
 
-Pré-requisito: **Node.js 22+**. Não precisa instalar Postgres, porque o app usa o **PGlite**, um Postgres que roda dentro do Node e salva os dados na pasta `.pglite/`.
+Pré-requisito: **Node.js 22+**. Não precisa instalar Postgres, porque o projeto usa o **PGlite**, um Postgres que roda dentro do Node e salva os dados na pasta `.pglite/`.
 
 ```bash
-git clone https://github.com/Ryankksd/eguavaga.git
-cd eguavaga
+git clone https://github.com/Ryankksd/eguavagas.git
+cd eguavagas
 npm install
 cp .env.example .env      # no Windows: copy .env.example .env
 npm run db:migrate        # cria as tabelas
@@ -125,7 +125,7 @@ npm run db:seed           # dados de exemplo
 npm run dev
 ```
 
-Depois abra http://localhost:3000 e entre com a conta de demonstração **`demo@eguavaga.dev` / `demo1234`**.
+Depois abra http://localhost:3000 e entre com a conta de demonstração **`demo@eguavagas.dev` / `demo1234`**.
 
 Para fazer uma busca real de vagas, clique em **"Buscar agora"** no painel ou rode:
 
@@ -154,13 +154,13 @@ npm run db:migrate && npm run db:seed
 | `npm run db:migrate` | aplica as migrações |
 | `npm run db:seed` | insere os dados de exemplo (pode rodar de novo) |
 | `npm run db:studio` | abre o Drizzle Studio para ver o banco |
-| `npm run icons` | gera os ícones PNG do PWA |
+| `npm run icons` | gera os ícones PNG do site |
 
 ## 🧪 Testes
 
 ```bash
 npm test                  # unitários (Vitest)
-npm run build             # o E2E usa o app compilado
+npm run build             # o E2E usa o site compilado
 npx playwright install chromium   # só na primeira vez
 npm run test:e2e          # E2E (Playwright), em tela de computador e de celular
 npm run lint && npm run typecheck
@@ -186,7 +186,7 @@ Tudo tem plano gratuito. Passo a passo:
 2. Crie um projeto (região **São Paulo**, `aws-sa-east-1`, se aparecer).
 3. Em **Connect**, copie a *connection string* **com pooling** (tem `-pooler` no endereço). Ela é o seu `DATABASE_URL`.
 
-### 2. App: Vercel
+### 2. Site: Vercel
 
 1. Suba o código para o GitHub.
 2. Em [vercel.com](https://vercel.com), crie a conta com o GitHub, clique em **Add New → Project** e importe o repositório.
@@ -206,7 +206,7 @@ Tudo tem plano gratuito. Passo a passo:
 1. Crie a conta em [resend.com](https://resend.com) e gere uma chave em **API Keys**.
 2. Na Vercel, adicione:
    - `RESEND_API_KEY`
-   - `EMAIL_FROM="ÉguaVaga <onboarding@resend.dev>"`
+   - `EMAIL_FROM="ÉguaVagas <onboarding@resend.dev>"`
 3. Sem domínio próprio, o remetente de teste só entrega para o e-mail da sua conta Resend. Para mandar para outras pessoas, verifique um domínio em **Domains**.
 
 ### 4. Mais vagas: Adzuna (opcional)
@@ -227,9 +227,7 @@ Adicione na Vercel:
 - `VAPID_PRIVATE_KEY`: a **Private Key**.
 - `VAPID_SUBJECT`: `mailto:seu@email.com`.
 
-Faça **Redeploy**. No celular, abra o app, toque em **Compartilhar → Adicionar à Tela de Início** (iPhone) ou **Instalar app** (Android) e ative as notificações em **Ajustes**.
-
-> No iPhone, o push só funciona com o app **instalado na tela inicial** (iOS 16.4+).
+Faça **Redeploy**. Depois abra o site, vá em **Ajustes** e ative as notificações. Funciona no Chrome, Edge e Firefox, no computador e no Android.
 
 ### Alternativa: agendar pelo GitHub Actions
 
@@ -241,12 +239,12 @@ O workflow `.github/workflows/busca-diaria.yml` chama a rota de busca. Para usá
 ## 🧠 Decisões técnicas
 
 - **Só APIs públicas.** A Gupy tem um endpoint público de busca (`portal.gupy.io/api/job-search/jobs`) e os repositórios de vagas usam a API de Issues do GitHub, com as **labels** (Júnior, Estágio, Remoto…) servindo de dados estruturados. Nada de scraping de LinkedIn ou Indeed, que viola os termos de uso.
-- **Por que não tem LinkedIn?** O LinkedIn não tem API pública de vagas e proíbe scraping nos termos de uso. Em vez disso, o app usa as APIs que as próprias empresas publicam para divulgar vagas (Greenhouse e Lever) e um agregador com API oficial (Adzuna).
-- **Sites das empresas com filtro de país e de data.** As páginas de carreira listam vagas do mundo todo e vagas abertas há anos; o app só guarda as do Brasil e publicadas nos últimos 30 dias.
+- **Por que não tem LinkedIn?** O LinkedIn não tem API pública de vagas e proíbe scraping nos termos de uso. Em vez disso, o site usa as APIs que as próprias empresas publicam para divulgar vagas (Greenhouse e Lever) e um agregador com API oficial (Adzuna).
+- **Sites das empresas com filtro de país e de data.** As páginas de carreira listam vagas do mundo todo e vagas abertas há anos; o site só guarda as do Brasil e publicadas nos últimos 30 dias.
 - **Adzuna com atribuição.** Os termos permitem o uso para busca pessoal de emprego desde que cada vaga mostre "Adzuna" com link para o site deles, e o card da vaga faz isso.
-- **Remotive vem desligada.** Os termos deles proíbem mostrar as vagas atrás de cadastro, e o app exige login. O código existe e está testado, mas só liga com `REMOTIVE_ENABLED=true`.
+- **Remotive vem desligada.** Os termos deles proíbem mostrar as vagas atrás de cadastro, e o site exige login. O código existe e está testado, mas só liga com `REMOTIVE_ENABLED=true`.
 - **Cada fonte é um "adaptador"** com a mesma interface: `fetch` retorna `NormalizedJob[]`. Para adicionar uma fonte, basta criar um arquivo novo. O normalizador é uma **função pura** testada com respostas reais salvas, então os testes não dependem de internet.
-- **Uma fonte quebrada não derruba a busca.** O app usa `Promise.allSettled`, e o erro de cada fonte vai para o log da execução (`cron_runs.errors`).
+- **Uma fonte quebrada não derruba a busca.** A busca usa `Promise.allSettled`, e o erro de cada fonte vai para o log da execução (`cron_runs.errors`).
 - **Sem duplicatas pelo banco, não pelo código.** O índice único `(source, external_id)` com `ON CONFLICT DO NOTHING` torna a busca *idempotente*: rodar duas vezes não duplica nada.
 - **Sessão no banco em vez de JWT.**
   - O cookie guarda um token aleatório e o banco guarda só o **hash SHA-256** dele. Assim, se o banco vazar, as sessões não podem ser usadas.
@@ -261,7 +259,7 @@ O workflow `.github/workflows/busca-diaria.yml` chama a rota de busca. Para usá
 - **Matching rodando no Node, não em SQL.** A regra ignora acentos, compara palavras inteiras ("TI" não casa com "atividades") e trata cidades. Fica mais legível e 100% testável como função pura. O volume, de centenas de vagas por dia, é pequeno.
 - **Horário de Brasília explícito.** Datas são salvas em UTC e exibidas com `America/Sao_Paulo`. O cron roda às 10:00 UTC.
 - **Kanban com `useOptimistic`.** O card muda na hora e o servidor confirma em seguida. No celular não há drag-and-drop, que é ruim no touch, e sim abas e um seletor.
-- **Nome centralizado.** O nome "ÉguaVaga" e os textos de marca ficam só em `src/config/site.ts`.
+- **Nome centralizado.** O nome "ÉguaVagas" e os textos de marca ficam só em `src/config/site.ts`.
 
 ## 📄 Licença
 

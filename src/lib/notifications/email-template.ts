@@ -96,7 +96,7 @@ export function buildDigestEmail({
             ${count === 1 ? "Encontramos <strong>1 vaga nova</strong>" : `Encontramos <strong>${count} vagas novas</strong>`} que combinam com seus filtros.
           </td></tr>
           <tr><td style="padding-top:8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table></td></tr>
-          ${hidden > 0 ? `<tr><td style="padding-top:12px;color:#57534e;font-size:14px;">E mais ${hidden} no app.</td></tr>` : ""}
+          ${hidden > 0 ? `<tr><td style="padding-top:12px;color:#57534e;font-size:14px;">E mais ${hidden} no site.</td></tr>` : ""}
           <tr><td style="padding-top:20px;">
             <a href="${escapeHtml(newJobsUrl)}" style="display:inline-block;background:${siteConfig.themeColor};color:#ffffff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px;text-decoration:none;">Ver todas no app</a>
           </td></tr>
@@ -116,7 +116,7 @@ export function buildDigestEmail({
     `${count} vaga(s) nova(s) combinam com seus filtros:`,
     "",
     ...shown.map((job) => `- ${job.title} — ${job.company} (${jobDetails(job)})\n  ${job.url}`),
-    hidden > 0 ? `\nE mais ${hidden} no app.` : "",
+    hidden > 0 ? `\nE mais ${hidden} no site.` : "",
     "",
     `Ver todas: ${newJobsUrl}`,
     `Desligar e-mails: ${settingsUrl}`,

@@ -1,15 +1,15 @@
 /**
- * Popula o banco com dados de EXEMPLO, para demonstrar o app sem esperar a
+ * Popula o banco com dados de EXEMPLO, para demonstrar o site sem esperar a
  * busca real das 7h. Empresas e vagas são fictícias.
  *
  * Uso: `npm run db:seed` (pode rodar várias vezes: apaga e recria os dados de exemplo).
- * Login de demonstração: demo@eguavaga.dev / demo1234
+ * Login de demonstração: demo@eguavagas.dev / demo1234
  */
 import { loadEnvConfig } from "@next/env";
 
 loadEnvConfig(process.cwd());
 
-const DEMO_EMAIL = "demo@eguavaga.dev";
+const DEMO_EMAIL = "demo@eguavagas.dev";
 const DEMO_PASSWORD = "demo1234";
 const SEED_PREFIX = "exemplo-";
 

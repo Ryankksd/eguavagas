@@ -85,16 +85,16 @@ export function PushToggle({ vapidPublicKey }: { vapidPublicKey: string | null }
   const description: Record<Status, string> = {
     carregando: "Verificando...",
     "sem-suporte":
-      "Este navegador não suporta notificações. No iPhone, primeiro adicione o app à Tela de Início (Compartilhar → Adicionar à Tela de Início).",
+      "Este navegador não suporta notificações. Use o Chrome, o Edge ou o Firefox. Você continua recebendo as vagas por e-mail e na aba “Novas hoje”.",
     bloqueado: "As notificações estão bloqueadas. Libere nas configurações do navegador para este site.",
     ativo: "Ativadas neste aparelho. Você recebe um aviso quando chegarem vagas novas.",
-    inativo: "Receba um aviso no celular quando chegarem vagas novas.",
+    inativo: "Receba um aviso neste navegador quando chegarem vagas novas.",
   };
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="font-medium">🔔 Notificações no celular</p>
+        <p className="font-medium">🔔 Notificações no navegador</p>
         <p className="text-sm text-muted">
           {vapidPublicKey ? description[status] : "As notificações push não estão configuradas neste servidor."}
         </p>

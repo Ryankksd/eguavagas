@@ -51,7 +51,7 @@ describe("buildDigestEmail", () => {
   it("limita a quantidade e avisa quantas faltam", () => {
     const jobs = Array.from({ length: 25 }, (_, i) => job(i));
     const email = buildDigestEmail({ userName: "Ana", jobs, maxJobs: 20 });
-    expect(email.html).toContain("E mais 5 no app.");
+    expect(email.html).toContain("E mais 5 no site.");
     expect(email.html).not.toContain("Estágio 24<");
   });
 

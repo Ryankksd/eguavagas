@@ -23,8 +23,6 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  // iPhone: permite instalar e abrir em tela cheia pela "Tela de Início".
-  appleWebApp: { capable: true, title: siteConfig.shortName, statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 

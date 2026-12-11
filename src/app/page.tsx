@@ -10,8 +10,8 @@ import { siteConfig } from "@/config/site";
 
 const STEPS = [
   { emoji: "🎯", title: "Diga o que procura", text: "Palavras-chave, nível, modalidade e cidades. Leva 1 minuto." },
-  { emoji: "🌅", title: "Toda manhã, às 7h", text: "Buscamos vagas novas na Gupy e nos repositórios de vagas da comunidade." },
-  { emoji: "🔔", title: "Você é avisado", text: "Notificação no celular, e-mail com o resumo e a aba “Novas hoje”." },
+  { emoji: "🌅", title: "Toda manhã, às 7h", text: "Buscamos vagas novas na Gupy, nos sites das empresas e nos repositórios de vagas da comunidade." },
+  { emoji: "🔔", title: "Você é avisado", text: "Notificação no navegador, e-mail com o resumo e a aba “Novas hoje”." },
 ];
 
 const FEATURES = [
@@ -19,48 +19,62 @@ const FEATURES = [
   { emoji: "📍", title: "Perto de você", text: "Presencial só nas cidades que você escolher. Vagas remotas passam sempre." },
   { emoji: "🗂️", title: "Quadro de candidaturas", text: "Salvas → Candidatei → Entrevista → Teste → Aprovado. Arraste ou toque para mover." },
   { emoji: "📅", title: "Nunca perca uma etapa", text: "Próximos compromissos no painel, com data e hora de cada entrevista." },
-  { emoji: "📱", title: "Instala no celular", text: "Funciona como app: ícone na tela inicial, tela cheia e notificações." },
+  { emoji: "💻", title: "Computador e celular", text: "É só abrir o site em qualquer navegador. A tela se ajusta sozinha, sem instalar nada." },
   { emoji: "📊", title: "Seus números", text: "Taxa de resposta, funil por etapa e exportação para planilha (CSV)." },
 ];
 
-function PhoneMockup() {
+function BrowserMockup() {
+  const host = new URL(siteConfig.url).host;
   return (
-    <div aria-hidden className="relative mx-auto w-[280px] shrink-0 sm:w-[300px]">
+    <div aria-hidden className="relative mx-auto w-full max-w-[480px] shrink-0">
       <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-brand/40 via-fuchsia-500/20 to-accent/30 blur-2xl" />
-      <div className="rounded-[2.5rem] border-[10px] border-foreground/90 bg-background p-3 shadow-2xl">
-        {/* Notificação */}
-        <div className="mb-3 flex gap-3 rounded-2xl border border-border bg-surface p-3 shadow-lg">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand font-black text-white">É</span>
-          <div className="min-w-0 text-left">
-            <p className="text-xs font-bold">Égua, 5 vagas novas! 🎉</p>
-            <p className="truncate text-xs text-muted">Estágio em Desenvolvimento Web — Açaí Tech</p>
+      <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
+        {/* Barra do navegador */}
+        <div className="flex items-center gap-3 border-b border-border bg-surface px-4 py-3">
+          <div className="flex gap-1.5">
+            <span className="size-3 rounded-full bg-red-400" />
+            <span className="size-3 rounded-full bg-amber-400" />
+            <span className="size-3 rounded-full bg-green-400" />
+          </div>
+          <div className="flex-1 truncate rounded-lg border border-border bg-background px-3 py-1 text-left text-xs text-muted">
+            🔒 {host}/vagas
           </div>
         </div>
-        <p className="px-1 pb-2 text-left text-sm font-bold">Vagas para você</p>
-        {[
-          { title: "Estágio em Suporte de TI", company: "Banco Marajó · Ananindeua", tags: ["Nova", "Estágio", "Presencial"] },
-          { title: "Dev Front-end Júnior", company: "Tucupi Labs", tags: ["Nova", "Júnior", "Remoto"] },
-          { title: "Analista de QA Júnior", company: "Ver-o-Código", tags: ["Júnior", "Remoto"] },
-        ].map((job) => (
-          <div key={job.title} className="mb-2 rounded-2xl border border-border bg-surface p-3 text-left">
-            <div className="mb-1 flex flex-wrap gap-1">
-              {job.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={
-                    tag === "Nova"
-                      ? "rounded-full bg-accent/20 px-2 text-[10px] font-bold text-accent"
-                      : "rounded-full border border-border px-2 text-[10px]"
-                  }
-                >
-                  {tag}
-                </span>
-              ))}
+        <div className="p-4">
+          {/* Notificação */}
+          <div className="mb-4 flex gap-3 rounded-2xl border border-border bg-surface p-3 shadow-lg">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand font-black text-white">É</span>
+            <div className="min-w-0 text-left">
+              <p className="text-xs font-bold">Égua, 5 vagas novas! 🎉</p>
+              <p className="truncate text-xs text-muted">Estágio em Desenvolvimento Web — Açaí Tech</p>
             </div>
-            <p className="text-sm font-semibold leading-tight">{job.title}</p>
-            <p className="text-xs text-muted">{job.company}</p>
           </div>
-        ))}
+          <p className="pb-2 text-left text-sm font-bold">Vagas para você</p>
+          {[
+            { title: "Estágio em Suporte de TI", company: "Banco Marajó · Ananindeua", tags: ["Nova", "Estágio", "Presencial"] },
+            { title: "Dev Front-end Júnior", company: "Tucupi Labs", tags: ["Nova", "Júnior", "Remoto"] },
+            { title: "Analista de QA Júnior", company: "Ver-o-Código", tags: ["Júnior", "Remoto"] },
+          ].map((job) => (
+            <div key={job.title} className="mb-2 rounded-2xl border border-border bg-surface p-3 text-left">
+              <div className="mb-1 flex flex-wrap gap-1">
+                {job.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className={
+                      tag === "Nova"
+                        ? "rounded-full bg-accent/20 px-2 text-[10px] font-bold text-accent"
+                        : "rounded-full border border-border px-2 text-[10px]"
+                    }
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p className="text-sm font-semibold leading-tight">{job.title}</p>
+              <p className="text-xs text-muted">{job.company}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -92,7 +106,7 @@ export default function Home() {
             <h1 className="text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
               Égua, <span className="bg-gradient-to-r from-brand to-fuchsia-500 bg-clip-text text-transparent">vaga nova</span>!
               <br />
-              Todo dia, no teu celular.
+              Todo dia, em qualquer tela.
             </h1>
             <p className="max-w-xl text-lg text-muted">
               O {siteConfig.name} busca vagas de estágio e júnior toda manhã, te avisa só das que combinam com você e
@@ -106,9 +120,9 @@ export default function Home() {
                 Já tenho conta
               </Link>
             </div>
-            <p className="text-sm text-muted">Grátis · Sem anúncios · Instala como app</p>
+            <p className="text-sm text-muted">Grátis · Sem anúncios · Nada para instalar</p>
           </div>
-          <PhoneMockup />
+          <BrowserMockup />
         </section>
 
         {/* Como funciona */}
@@ -132,7 +146,7 @@ export default function Home() {
         <section className="mx-auto w-full max-w-6xl px-5 py-16">
           <h2 className="mb-3 text-center text-3xl font-extrabold tracking-tight">Tudo o que você precisa na busca</h2>
           <p className="mx-auto mb-10 max-w-2xl text-center text-muted">
-            Feito para o celular primeiro, porque é lá que a vaga chega.
+            Funciona no computador, no tablet e no celular, direto no navegador.
           </p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feature) => (
@@ -162,7 +176,7 @@ export default function Home() {
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted">
         <p>
-          {siteConfig.name} · Feito no Pará 💜 · Vagas de fontes públicas (Gupy e comunidades do GitHub)
+          {siteConfig.name} · Feito no Pará 💜 · Vagas de fontes públicas (Gupy, sites das empresas e comunidades do GitHub)
         </p>
       </footer>
     </div>

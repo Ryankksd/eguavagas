@@ -14,7 +14,7 @@ import { SESSION_DURATION_MS, generateSessionToken, hashSessionToken } from "./t
  * O proxy.ts só faz uma checagem rápida de "tem cookie?".
  */
 
-/** Dados do usuário que podem circular pelo app (sem o hash da senha!). */
+/** Dados do usuário que podem circular pelo site (sem o hash da senha!). */
 export type CurrentUser = {
   id: string;
   name: string;

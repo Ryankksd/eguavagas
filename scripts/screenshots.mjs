@@ -1,6 +1,6 @@
 /**
  * Tira os prints das telas usados no README (computador e celular).
- * Uso: com o app rodando e o seed aplicado,
+ * Uso: com o site rodando e o seed aplicado,
  *   node scripts/screenshots.mjs [url-base]
  */
 import { mkdir } from "node:fs/promises";
@@ -11,7 +11,7 @@ const OUT = "docs/screenshots";
 
 async function login(page) {
   await page.goto(`${BASE}/entrar`);
-  await page.getByLabel("E-mail").fill("demo@eguavaga.dev");
+  await page.getByLabel("E-mail").fill("demo@eguavagas.dev");
   await page.getByLabel("Senha").fill("demo1234");
   await page.getByRole("button", { name: "Entrar" }).click();
   await page.waitForURL("**/painel");
