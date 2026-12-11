@@ -25,9 +25,10 @@ const list = (max: number) =>
     .pipe(z.array(z.string().max(60, { error: "Cada item pode ter até 60 caracteres." })).max(max, { error: `Use no máximo ${max} itens.` }));
 
 export const filtersSchema = z.object({
-  keywords: list(30),
-  excludedKeywords: list(30),
-  cities: list(20),
+  // Limites folgados: cada opção pronta da tela vale por várias palavras.
+  keywords: list(150),
+  excludedKeywords: list(60),
+  cities: list(40),
   levels: z.array(z.enum(JOB_LEVELS)).default([]),
   modalities: z.array(z.enum(MODALITIES)).default([]),
   sources: z.array(z.enum(JOB_SOURCES)).min(1, { error: "Escolha pelo menos uma fonte." }),

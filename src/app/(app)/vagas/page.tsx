@@ -4,7 +4,7 @@ import { z } from "zod";
 import { buttonClass, Card, cn, inputClass } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
 import { getFilters } from "@/lib/data/filters";
-import { JOB_TABS, type JobTab, listUserJobs } from "@/lib/data/jobs";
+import { JOB_TABS, JOBS_PAGE_SIZE, type JobTab, listUserJobs } from "@/lib/data/jobs";
 import { JOB_LEVELS, JOB_SOURCES, LEVEL_LABELS, MODALITIES, MODALITY_LABELS, SOURCE_LABELS } from "@/lib/domain";
 import { JobCard } from "./job-card";
 
@@ -25,12 +25,13 @@ const searchSchema = z.object({
   nivel: z.enum(JOB_LEVELS).optional().catch(undefined),
   q: z.string().trim().max(80).optional().catch(undefined),
   filtrosSalvos: z.coerce.number().int().optional().catch(undefined),
+  pagina: z.coerce.number().int().min(1).max(1000).catch(1),
 });
 
 export default async function JobsPage({ searchParams }: PageProps<"/vagas">) {
   const user = await requireUser();
   const params = searchSchema.parse(await searchParams);
-  const [filters, jobs] = await Promise.all([
+  const [filters, page] = await Promise.all([
     getFilters(user.id),
     listUserJobs(user.id, {
       tab: params.aba,
@@ -38,8 +39,24 @@ export default async function JobsPage({ searchParams }: PageProps<"/vagas">) {
       modality: params.modalidade,
       level: params.nivel,
       q: params.q || undefined,
+      page: params.pagina,
     }),
   ]);
+  const hasNext = page.length > JOBS_PAGE_SIZE;
+  const jobs = page.slice(0, JOBS_PAGE_SIZE);
+
+  /** Link para outra página da lista, mantendo aba e filtros rápidos. */
+  const pageHref = (pagina: number) => {
+    const query = new URLSearchParams();
+    if (params.aba !== "novas") query.set("aba", params.aba);
+    if (params.fonte) query.set("fonte", params.fonte);
+    if (params.modalidade) query.set("modalidade", params.modalidade);
+    if (params.nivel) query.set("nivel", params.nivel);
+    if (params.q) query.set("q", params.q);
+    if (pagina > 1) query.set("pagina", String(pagina));
+    const qs = query.toString();
+    return qs ? `/vagas?${qs}` : "/vagas";
+  };
 
   const hasQuickFilters = Boolean(params.fonte || params.modalidade || params.nivel || params.q);
 
@@ -156,6 +173,26 @@ export default async function JobsPage({ searchParams }: PageProps<"/vagas">) {
             </li>
           ))}
         </ul>
+      )}
+
+      {(params.pagina > 1 || hasNext) && (
+        <nav aria-label="Páginas" className="flex items-center justify-between gap-3">
+          {params.pagina > 1 ? (
+            <Link href={pageHref(params.pagina - 1)} className={buttonClass("secondary")}>
+              ← Anteriores
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className="text-sm text-muted">Página {params.pagina}</span>
+          {hasNext ? (
+            <Link href={pageHref(params.pagina + 1)} className={buttonClass("secondary")}>
+              Próximas →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
       )}
     </div>
   );

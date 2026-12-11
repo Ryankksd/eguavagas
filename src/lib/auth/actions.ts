@@ -77,7 +77,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
     return { message: "E-mail ou senha incorretos.", values };
   }
 
-  await createSession(user.id);
+  await createSession(user.id, { remember: raw.remember === "on" });
   redirect(safeRedirectPath(raw.redirectTo));
 }
 

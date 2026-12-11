@@ -3,7 +3,9 @@
  * Usa a Web Crypto API, que existe no Node e no navegador.
  */
 
-export const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
+export const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias ("Lembre-se de mim")
+/** Sem "Lembre-se de mim": o cookie some ao fechar o navegador e a sessão vale no máximo 1 dia. */
+export const SHORT_SESSION_DURATION_MS = 24 * 60 * 60 * 1000;
 
 /** Token aleatório de 32 bytes (256 bits), em base64url para caber num cookie. */
 export function generateSessionToken(): string {

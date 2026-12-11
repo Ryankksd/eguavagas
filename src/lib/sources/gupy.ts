@@ -67,14 +67,14 @@ const BASE_TERMS = [
   "analista", "assistente", "auxiliar", "técnico", "desenvolvedor", "engenheiro",
   "vendedor", "atendente", "gerente", "coordenador",
 ];
-const MAX_TERMS = 30;
+const MAX_TERMS = 50;
 
 export const gupySource: JobSourceAdapter = {
   id: "gupy",
   label: "Gupy",
   async fetchJobs({ terms }) {
-    // Palavras dos usuários primeiro, para nunca serem cortadas pelo limite.
-    const allTerms = [...new Set([...terms, ...BASE_TERMS].map((t) => t.trim().toLowerCase()).filter(Boolean))].slice(0, MAX_TERMS);
+    // Termos gerais primeiro (cobrem todo mundo); depois as palavras dos usuários.
+    const allTerms = [...new Set([...BASE_TERMS, ...terms].map((t) => t.trim().toLowerCase()).filter(Boolean))].slice(0, MAX_TERMS);
     const byId = new Map<string, NormalizedJob>();
 
     // Um termo por vez (sem paralelismo) para não sobrecarregar a API deles.

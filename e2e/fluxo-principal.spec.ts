@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 /**
- * Fluxo principal do app, do jeito que uma pessoa usaria:
+ * Fluxo principal do site, do jeito que uma pessoa usaria:
  * cadastro -> configurar filtros -> ver vagas -> candidatar -> mover etapa no quadro.
  * Roda duas vezes: tela de computador e tela de celular (ver playwright.config.ts).
  */
@@ -27,6 +27,27 @@ test("rotas protegidas mandam para o login", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Bem-vindo de volta" })).toBeVisible();
 });
 
+test("login com e sem \"Lembre-se de mim\"", async ({ page, context }) => {
+  const sessionCookie = async () => (await context.cookies()).find((c) => c.name.endsWith("_session"));
+  const login = async (remember: boolean) => {
+    await context.clearCookies();
+    await page.goto("/entrar");
+    await page.getByLabel("E-mail").fill("demo@eguavagas.dev");
+    await page.getByLabel("Senha").fill("demo1234");
+    await page.getByRole("checkbox", { name: /Lembre-se de mim/ }).setChecked(remember);
+    await page.getByRole("button", { name: "Entrar" }).click();
+    await expect(page).toHaveURL(/\/painel$/);
+  };
+
+  // Marcado: cookie com validade (~30 dias), continua após fechar o navegador.
+  await login(true);
+  expect((await sessionCookie())?.expires).toBeGreaterThan(Date.now() / 1000 + 25 * 24 * 3600);
+
+  // Desmarcado: cookie de sessão (expires = -1), some ao fechar o navegador.
+  await login(false);
+  expect((await sessionCookie())?.expires).toBe(-1);
+});
+
 test("cadastro mostra erros de validação", async ({ page }) => {
   await page.goto("/cadastro");
   await page.getByRole("button", { name: "Criar conta" }).click();
@@ -41,7 +62,9 @@ test("cadastro → filtros → vagas → candidatar → mover etapa", async ({ p
   await expect(page.getByRole("heading", { name: "Seus filtros" })).toBeVisible();
 
   // 2. Filtros: deixa as sugestões e restringe as cidades presenciais.
-  await page.getByLabel("Cidades aceitas").fill("Belém, Ananindeua");
+  await page.getByLabel("Adicionar cidade").selectOption("Belém");
+  await page.getByLabel("Adicionar cidade").selectOption("Ananindeua");
+  await expect(page.getByRole("button", { name: "Ananindeua ✕" })).toBeVisible();
   await page.getByRole("button", { name: "Salvar filtros" }).click();
 
   // 3. Vagas: já aparecem as vagas dos últimos 7 dias (do seed) que combinam.

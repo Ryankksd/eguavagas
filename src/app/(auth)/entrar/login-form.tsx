@@ -45,6 +45,14 @@ export function LoginForm() {
         />
       </Field>
 
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" name="remember" defaultChecked className="size-5 accent-[var(--brand)]" />
+        <span>
+          Lembre-se de mim
+          <span className="block text-xs text-muted">Fica conectado por 30 dias. Desmarque em computador compartilhado.</span>
+        </span>
+      </label>
+
       <Button type="submit" disabled={pending}>
         {pending ? "Entrando..." : "Entrar"}
       </Button>

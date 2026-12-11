@@ -15,11 +15,19 @@ export type JobListFilters = {
   modality?: Modality;
   level?: JobLevel;
   q?: string;
+  /** Página da lista, começando em 1. */
+  page?: number;
 };
+
+/** Vagas por página: listas menores carregam bem mais rápido. */
+export const JOBS_PAGE_SIZE = 30;
 
 export type UserJob = Awaited<ReturnType<typeof listUserJobs>>[number];
 
-/** Vagas que combinaram com o usuário, com os filtros rápidos da tela. */
+/**
+ * Vagas que combinaram com o usuário, com os filtros rápidos da tela.
+ * Busca uma vaga a mais que o tamanho da página só para saber se existe a próxima.
+ */
 export async function listUserJobs(userId: string, filters: JobListFilters) {
   const conditions: SQL[] = [eq(jobMatches.userId, userId)];
 
@@ -56,8 +64,9 @@ export async function listUserJobs(userId: string, filters: JobListFilters) {
     .from(jobMatches)
     .innerJoin(jobs, eq(jobMatches.jobId, jobs.id))
     .where(and(...conditions))
-    .orderBy(desc(jobMatches.matchedAt), desc(jobs.publishedAt))
-    .limit(200);
+    .orderBy(desc(jobMatches.matchedAt), desc(jobs.publishedAt), desc(jobs.id))
+    .limit(JOBS_PAGE_SIZE + 1)
+    .offset((Math.max(1, filters.page ?? 1) - 1) * JOBS_PAGE_SIZE);
 }
 
 /** Quantas vagas combinaram com o usuário hoje (horário de Brasília). */

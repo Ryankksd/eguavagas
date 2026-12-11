@@ -1,10 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button, Card, Field, inputClass } from "@/components/ui";
+import { Button, Card } from "@/components/ui";
 import { JOB_LEVELS, JOB_SOURCES, type JobLevel, type JobSource, LEVEL_LABELS, MODALITY_LABELS, type Modality } from "@/lib/domain";
 import type { MatchFilters } from "@/lib/matching";
 import { saveFiltersAction } from "./actions";
+import { CityPicker, OptionPicker } from "./option-picker";
+import { AREA_PRESETS, CITY_GROUPS, EXCLUDE_PRESETS } from "./presets";
 
 const LEVEL_OPTIONS: { value: JobLevel; label: string }[] = JOB_LEVELS.filter((l) => l !== "outro").map((value) => ({
   value,
@@ -79,28 +81,24 @@ export function FiltersForm({
   return (
     <form action={action} className="flex flex-col gap-4">
       <Card className="flex flex-col gap-4">
-        <Field
-          label="Palavras-chave"
+        <OptionPicker
           name="keywords"
+          legend="Áreas de interesse"
+          hint="Toque para marcar. Nenhuma marcada = vagas de qualquer área."
+          presets={AREA_PRESETS}
+          initial={initial.keywords}
+          otherLabel="Outra área ou cargo (ex.: nutricionista)"
           errors={errors.keywords}
-          hint="Separe por vírgula. A vaga precisa ter pelo menos uma. Deixe vazio para ver vagas de qualquer área. Ex.: vendas, enfermagem, desenvolvedor"
-        >
-          <textarea id="keywords" name="keywords" rows={2} defaultValue={initial.keywords.join(", ")} className={`${inputClass} py-2`} />
-        </Field>
-        <Field
-          label="Palavras a excluir"
+        />
+        <OptionPicker
           name="excludedKeywords"
+          legend="Não quero vagas de"
+          hint="Vagas com essas palavras no título são escondidas."
+          presets={EXCLUDE_PRESETS}
+          initial={initial.excludedKeywords}
+          otherLabel="Outra palavra para evitar"
           errors={errors.excludedKeywords}
-          hint="Vagas com essas palavras no título são ignoradas. Ex.: telemarketing, comissão"
-        >
-          <textarea
-            id="excludedKeywords"
-            name="excludedKeywords"
-            rows={2}
-            defaultValue={initial.excludedKeywords.join(", ")}
-            className={`${inputClass} py-2`}
-          />
-        </Field>
+        />
       </Card>
 
       <Card className="flex flex-col gap-5">
@@ -112,14 +110,7 @@ export function FiltersForm({
           defaultValues={initial.modalities}
           errors={errors.modalities}
         />
-        <Field
-          label="Cidades aceitas (vagas presenciais e híbridas)"
-          name="cities"
-          errors={errors.cities}
-          hint="Ex.: Belém, Ananindeua. Vagas remotas passam sempre. Deixe vazio para aceitar qualquer cidade."
-        >
-          <input id="cities" name="cities" defaultValue={initial.cities.join(", ")} className={inputClass} />
-        </Field>
+        <CityPicker name="cities" groups={CITY_GROUPS} initial={initial.cities} errors={errors.cities} />
       </Card>
 
       <Card>

@@ -6,7 +6,7 @@ import { cache } from "react";
 import { db } from "@/db";
 import { sessions, users } from "@/db/schema";
 import { SESSION_COOKIE } from "./constants";
-import { SESSION_DURATION_MS, generateSessionToken, hashSessionToken } from "./token";
+import { SESSION_DURATION_MS, SHORT_SESSION_DURATION_MS, generateSessionToken, hashSessionToken } from "./token";
 
 /**
  * Camada de acesso à sessão (o "Data Access Layer" da documentação do Next).
@@ -22,10 +22,14 @@ export type CurrentUser = {
   emailDigestEnabled: boolean;
 };
 
-/** Cria a sessão no banco e grava o cookie httpOnly no navegador. */
-export async function createSession(userId: string): Promise<void> {
+/**
+ * Cria a sessão no banco e grava o cookie httpOnly no navegador.
+ * remember = "Lembre-se de mim": cookie de 30 dias. Sem ele, o cookie não tem
+ * data de validade (o navegador apaga ao fechar) e a sessão expira em 1 dia.
+ */
+export async function createSession(userId: string, { remember = true }: { remember?: boolean } = {}): Promise<void> {
   const token = generateSessionToken();
-  const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
+  const expiresAt = new Date(Date.now() + (remember ? SESSION_DURATION_MS : SHORT_SESSION_DURATION_MS));
 
   await db.insert(sessions).values({ id: await hashSessionToken(token), userId, expiresAt });
 
@@ -34,7 +38,7 @@ export async function createSession(userId: string): Promise<void> {
     secure: process.env.NODE_ENV === "production", // só HTTPS em produção
     sameSite: "lax", // não é enviado em formulários vindos de outros sites (CSRF)
     path: "/",
-    expires: expiresAt,
+    ...(remember ? { expires: expiresAt } : {}),
   });
 }
 
