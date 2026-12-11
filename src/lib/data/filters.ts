@@ -1,5 +1,5 @@
 import "server-only";
-import { eq, gte } from "drizzle-orm";
+import { and, eq, gte, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { type Job, jobMatches, jobs, userFilters } from "@/db/schema";
 import { type MatchFilters, matchesFilters } from "@/lib/matching";
@@ -59,4 +59,31 @@ export async function backfillMatches(userId: string, filters: MatchFilters, day
   // Marcadas como já avisadas: o usuário está vendo agora, não precisa de e-mail amanhã.
   await insertMatches(rows, { alreadyNotified: true });
   return rows.length; // quantas vagas dos últimos dias combinam (novas ou já vistas)
+}
+
+/**
+ * Tira da lista as vagas "novas" que deixaram de combinar com os filtros.
+ * Só mexe nas que a pessoa ainda não tocou: salvas, candidatadas e
+ * descartadas ficam como estão. Retorna quantas saíram.
+ */
+export async function pruneMatches(userId: string, filters: MatchFilters): Promise<number> {
+  const current = await db
+    .select({ job: jobs })
+    .from(jobMatches)
+    .innerJoin(jobs, eq(jobMatches.jobId, jobs.id))
+    .where(and(eq(jobMatches.userId, userId), eq(jobMatches.status, "nova")));
+
+  const stale = current.filter(({ job }) => !matchesFilters(job, filters)).map(({ job }) => job.id);
+  for (let i = 0; i < stale.length; i += 500) {
+    await db
+      .delete(jobMatches)
+      .where(
+        and(
+          eq(jobMatches.userId, userId),
+          eq(jobMatches.status, "nova"),
+          inArray(jobMatches.jobId, stale.slice(i, i + 500)),
+        ),
+      );
+  }
+  return stale.length;
 }

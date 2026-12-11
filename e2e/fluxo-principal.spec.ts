@@ -48,6 +48,23 @@ test("login com e sem \"Lembre-se de mim\"", async ({ page, context }) => {
   expect((await sessionCookie())?.expires).toBe(-1);
 });
 
+test("mudar os filtros tira as vagas que não combinam mais", async ({ page }) => {
+  await signUp(page);
+  // Filtros abertos: a vaga pleno do seed aparece.
+  await page.getByRole("button", { name: "Salvar filtros" }).click();
+  await expect(page).toHaveURL(/\/vagas\?filtrosSalvos=\d+/);
+  const pleno = page.locator("li").filter({ hasText: "Desenvolvedor Pleno Java" });
+  await expect(pleno).toBeVisible();
+
+  // Só estágio: a vaga pleno precisa sumir; a de estágio continua.
+  await page.goto("/filtros");
+  await page.getByRole("checkbox", { name: "Estágio" }).check();
+  await page.getByRole("button", { name: "Salvar filtros" }).click();
+  await expect(page).toHaveURL(/\/vagas\?filtrosSalvos=\d+/);
+  await expect(page.locator("li").filter({ hasText: "Estágio em Suporte de TI" })).toBeVisible();
+  await expect(pleno).toHaveCount(0);
+});
+
 test("cadastro mostra erros de validação", async ({ page }) => {
   await page.goto("/cadastro");
   await page.getByRole("button", { name: "Criar conta" }).click();

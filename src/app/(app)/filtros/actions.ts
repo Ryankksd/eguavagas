@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/session";
-import { backfillMatches, saveFilters } from "@/lib/data/filters";
+import { backfillMatches, pruneMatches, saveFilters } from "@/lib/data/filters";
 import { filtersFromFormData } from "@/lib/validation/filters";
 
 export type FiltersFormState = {
@@ -19,6 +19,8 @@ export async function saveFiltersAction(_prev: FiltersFormState, formData: FormD
   }
 
   await saveFilters(user.id, parsed.data);
+  // Tira as vagas novas que não combinam mais (ex.: nível ou cidade que saiu do filtro).
+  await pruneMatches(user.id, parsed.data);
   // Mostra na hora as vagas dos últimos 7 dias que combinam com os novos filtros.
   const found = await backfillMatches(user.id, parsed.data);
 

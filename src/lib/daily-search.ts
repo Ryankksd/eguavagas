@@ -2,7 +2,7 @@ import "server-only";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { type Job, type JobSource, cronRuns, jobs, userFilters } from "@/db/schema";
-import { insertMatches } from "@/lib/data/filters";
+import { insertMatches, pruneMatches } from "@/lib/data/filters";
 import { matchesFilters } from "@/lib/matching";
 import { sendDailyDigests } from "@/lib/notifications/digest";
 import { type NormalizedJob, enabledSources } from "@/lib/sources";
@@ -58,6 +58,10 @@ export async function runDailySearch(): Promise<DailySearchResult> {
     newJobs.filter((job) => matchesFilters(job, filters)).map((job) => ({ userId: filters.userId, jobId: job.id })),
   );
   const matched = await insertMatches(matchRows);
+
+  // Garante que a lista "Novas" de cada pessoa só tenha vagas dos filtros atuais
+  // (e que ninguém seja avisado de vaga que não combina mais).
+  for (const filters of allFilters) await pruneMatches(filters.userId, filters);
 
   // 4. Notificações (também avisa vagas de dias anteriores que ainda não tinham sido avisadas).
   const digest = await sendDailyDigests();
