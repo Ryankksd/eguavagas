@@ -18,7 +18,7 @@ describe("normalizeGithubIssues", () => {
   it("usa as labels para nível", () => {
     expect(byTitle("Full Cycle Developer")?.level).toBe("junior");
     expect(byTitle("Engenharia de IA")?.level).toBe("estagio"); // label "Estagiário"
-    expect(byTitle("Sênior na Hause Tech")?.level).toBe("outro"); // label "Sênior"
+    expect(byTitle("Sênior na Hause Tech")?.level).toBe("senior"); // label "Sênior"
   });
 
   it("usa as labels para modalidade", () => {

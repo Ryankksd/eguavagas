@@ -15,7 +15,7 @@ const STEPS = [
 ];
 
 const FEATURES = [
-  { emoji: "✨", title: "Só o que combina", text: "Filtra por estágio, júnior e trainee e descarta “sênior” e “pleno” automaticamente." },
+  { emoji: "✨", title: "Só o que combina", text: "Do estágio ao sênior, de qualquer área. Você escolhe o nível, as palavras-chave e o que quer evitar." },
   { emoji: "📍", title: "Perto de você", text: "Presencial só nas cidades que você escolher. Vagas remotas passam sempre." },
   { emoji: "🗂️", title: "Quadro de candidaturas", text: "Salvas → Candidatei → Entrevista → Teste → Aprovado. Arraste ou toque para mover." },
   { emoji: "📅", title: "Nunca perca uma etapa", text: "Próximos compromissos no painel, com data e hora de cada entrevista." },
@@ -46,14 +46,14 @@ function BrowserMockup() {
             <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand font-black text-white">É</span>
             <div className="min-w-0 text-left">
               <p className="text-xs font-bold">Égua, 5 vagas novas! 🎉</p>
-              <p className="truncate text-xs text-muted">Estágio em Desenvolvimento Web — Açaí Tech</p>
+              <p className="truncate text-xs text-muted">Analista Administrativo Pleno — Açaí Tech</p>
             </div>
           </div>
           <p className="pb-2 text-left text-sm font-bold">Vagas para você</p>
           {[
             { title: "Estágio em Suporte de TI", company: "Banco Marajó · Ananindeua", tags: ["Nova", "Estágio", "Presencial"] },
-            { title: "Dev Front-end Júnior", company: "Tucupi Labs", tags: ["Nova", "Júnior", "Remoto"] },
-            { title: "Analista de QA Júnior", company: "Ver-o-Código", tags: ["Júnior", "Remoto"] },
+            { title: "Vendedor(a) Pleno", company: "Lojas Tucupi · Belém", tags: ["Nova", "Pleno", "Presencial"] },
+            { title: "Engenheira de Dados Sênior", company: "Ver-o-Código", tags: ["Sênior", "Remoto"] },
           ].map((job) => (
             <div key={job.title} className="mb-2 rounded-2xl border border-border bg-surface p-3 text-left">
               <div className="mb-1 flex flex-wrap gap-1">
@@ -101,7 +101,7 @@ export default function Home() {
         <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-8 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
           <div className="flex flex-col items-start gap-6">
             <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-sm font-medium text-brand">
-              Para quem busca estágio e primeiro emprego em tech
+              Para quem está procurando emprego, em qualquer área e nível
             </span>
             <h1 className="text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
               Égua, <span className="bg-gradient-to-r from-brand to-fuchsia-500 bg-clip-text text-transparent">vaga nova</span>!
@@ -109,7 +109,7 @@ export default function Home() {
               Todo dia, em qualquer tela.
             </h1>
             <p className="max-w-xl text-lg text-muted">
-              O {siteConfig.name} busca vagas de estágio e júnior toda manhã, te avisa só das que combinam com você e
+              O {siteConfig.name} busca vagas toda manhã, do estágio ao sênior, te avisa só das que combinam com você e
               organiza suas candidaturas num quadro simples.
             </p>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

@@ -43,9 +43,9 @@ const LABEL_TO_LEVEL: Record<string, JobLevel> = {
   estagiario: "estagio",
   junior: "junior",
   trainee: "trainee",
-  pleno: "outro",
-  senior: "outro",
-  especialista: "outro",
+  pleno: "pleno",
+  senior: "senior",
+  especialista: "especialista",
 };
 
 const LABEL_TO_MODALITY: Record<string, Modality> = {

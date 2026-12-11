@@ -50,8 +50,8 @@ test("cadastro → filtros → vagas → candidatar → mover etapa", async ({ p
   const card = page.locator("li").filter({ hasText: "Estágio em Suporte de TI" });
   await expect(card).toBeVisible();
   await expect(card.getByText("Nova", { exact: true })).toBeVisible();
-  // A vaga "pleno" do seed não pode aparecer (palavra excluída).
-  await expect(page.getByText("Desenvolvedor Pleno Java")).toHaveCount(0);
+  // Os filtros começam abertos: a vaga "pleno" do seed também aparece.
+  await expect(page.locator("li").filter({ hasText: "Desenvolvedor Pleno Java" }).getByText("Pleno", { exact: true })).toBeVisible();
 
   // 4. "Já me candidatei" transforma a vaga em candidatura.
   await card.getByRole("button", { name: "Já me candidatei" }).click();

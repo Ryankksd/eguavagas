@@ -2,19 +2,18 @@
 
 import { useActionState } from "react";
 import { Button, Card, Field, inputClass } from "@/components/ui";
-import { JOB_SOURCES, type JobLevel, type JobSource, MODALITY_LABELS, type Modality } from "@/lib/domain";
+import { JOB_LEVELS, JOB_SOURCES, type JobLevel, type JobSource, LEVEL_LABELS, MODALITY_LABELS, type Modality } from "@/lib/domain";
 import type { MatchFilters } from "@/lib/matching";
 import { saveFiltersAction } from "./actions";
 
-const LEVEL_OPTIONS: { value: JobLevel; label: string }[] = [
-  { value: "estagio", label: "Estágio" },
-  { value: "junior", label: "Júnior" },
-  { value: "trainee", label: "Trainee" },
-];
+const LEVEL_OPTIONS: { value: JobLevel; label: string }[] = JOB_LEVELS.filter((l) => l !== "outro").map((value) => ({
+  value,
+  label: LEVEL_LABELS[value],
+}));
 
 const SOURCE_INFO: Record<(typeof JOB_SOURCES)[number], { label: string; hint: string }> = {
   gupy: { label: "Gupy", hint: "Maior portal de vagas do Brasil" },
-  github: { label: "GitHub", hint: "Repositórios de vagas das comunidades tech brasileiras" },
+  github: { label: "GitHub", hint: "Repositórios de vagas das comunidades de tecnologia" },
   empresas: { label: "Sites das empresas", hint: "Direto da página de carreira de VTEX, Stone, C6, XP, CI&T e outras" },
   adzuna: { label: "Adzuna", hint: "Junta vagas de vários sites de emprego do Brasil" },
   remotive: { label: "Remotive", hint: "Vagas remotas internacionais (em inglês)" },
@@ -84,7 +83,7 @@ export function FiltersForm({
           label="Palavras-chave"
           name="keywords"
           errors={errors.keywords}
-          hint="Separe por vírgula. A vaga precisa ter pelo menos uma. Ex.: estágio, suporte, QA, TI"
+          hint="Separe por vírgula. A vaga precisa ter pelo menos uma. Deixe vazio para ver vagas de qualquer área. Ex.: vendas, enfermagem, desenvolvedor"
         >
           <textarea id="keywords" name="keywords" rows={2} defaultValue={initial.keywords.join(", ")} className={`${inputClass} py-2`} />
         </Field>
@@ -92,7 +91,7 @@ export function FiltersForm({
           label="Palavras a excluir"
           name="excludedKeywords"
           errors={errors.excludedKeywords}
-          hint="Vagas com essas palavras no título são ignoradas. Ex.: sênior, pleno"
+          hint="Vagas com essas palavras no título são ignoradas. Ex.: telemarketing, comissão"
         >
           <textarea
             id="excludedKeywords"
@@ -105,7 +104,7 @@ export function FiltersForm({
       </Card>
 
       <Card className="flex flex-col gap-5">
-        <CheckboxGroup name="levels" legend="Nível" options={LEVEL_OPTIONS} defaultValues={initial.levels} errors={errors.levels} />
+        <CheckboxGroup name="levels" legend="Nível (nenhum marcado = todos)" options={LEVEL_OPTIONS} defaultValues={initial.levels} errors={errors.levels} />
         <CheckboxGroup
           name="modalities"
           legend="Modalidade"

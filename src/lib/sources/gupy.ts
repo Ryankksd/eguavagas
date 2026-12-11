@@ -31,6 +31,7 @@ const TYPE_TO_LEVEL: Record<string, JobLevel> = {
   vacancy_type_internship: "estagio",
   vacancy_type_trainee: "trainee",
   vacancy_type_junior: "junior",
+  vacancy_type_apprentice: "estagio",
 };
 
 const WORKPLACE_TO_MODALITY: Record<string, Modality> = {
@@ -57,15 +58,23 @@ export function normalizeGupy(response: GupyResponse): NormalizedJob[] {
   }));
 }
 
-/** Termos usados sempre, além das palavras-chave dos usuários. */
-const BASE_TERMS = ["estágio", "estagiário", "júnior", "trainee"];
-const MAX_TERMS = 20;
+/**
+ * Termos usados sempre, além das palavras-chave dos usuários. A busca da Gupy
+ * exige um termo; estes cobrem todos os níveis e as áreas mais comuns.
+ */
+const BASE_TERMS = [
+  "estágio", "aprendiz", "trainee", "júnior", "pleno", "sênior",
+  "analista", "assistente", "auxiliar", "técnico", "desenvolvedor", "engenheiro",
+  "vendedor", "atendente", "gerente", "coordenador",
+];
+const MAX_TERMS = 30;
 
 export const gupySource: JobSourceAdapter = {
   id: "gupy",
   label: "Gupy",
   async fetchJobs({ terms }) {
-    const allTerms = [...new Set([...BASE_TERMS, ...terms].map((t) => t.toLowerCase()))].slice(0, MAX_TERMS);
+    // Palavras dos usuários primeiro, para nunca serem cortadas pelo limite.
+    const allTerms = [...new Set([...terms, ...BASE_TERMS].map((t) => t.trim().toLowerCase()).filter(Boolean))].slice(0, MAX_TERMS);
     const byId = new Map<string, NormalizedJob>();
 
     // Um termo por vez (sem paralelismo) para não sobrecarregar a API deles.

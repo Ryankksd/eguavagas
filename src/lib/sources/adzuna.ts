@@ -62,7 +62,7 @@ export function normalizeAdzuna(data: AdzunaResponse): NormalizedJob[] {
 }
 
 /** Termos fixos + palavras-chave dos usuários, limitados para respeitar a cota grátis. */
-const BASE_TERMS = ["estágio", "júnior", "trainee"];
+const BASE_TERMS = ["estágio", "júnior", "pleno", "sênior"];
 const MAX_QUERIES = 8;
 
 export const adzunaSource: JobSourceAdapter = {

@@ -5,9 +5,10 @@ import { type Job, jobMatches, jobs, userFilters } from "@/db/schema";
 import { type MatchFilters, matchesFilters } from "@/lib/matching";
 
 export const DEFAULT_FILTERS: MatchFilters = {
-  keywords: ["estágio", "desenvolvedor", "suporte", "qa", "ti"],
-  excludedKeywords: ["sênior", "senior", "pleno"],
-  levels: ["estagio", "junior", "trainee"],
+  // Começa aberto: qualquer área e qualquer nível. A pessoa restringe se quiser.
+  keywords: [],
+  excludedKeywords: [],
+  levels: [],
   modalities: ["remoto", "hibrido", "presencial"],
   cities: [],
   sources: ["gupy", "github", "empresas", "adzuna"],

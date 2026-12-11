@@ -1,6 +1,6 @@
 # ÉguaVagas 💜
 
-> Égua, vaga nova! Rastreador de vagas de **estágio e júnior** que busca vagas toda manhã, avisa só das que combinam com você e organiza suas candidaturas num quadro Kanban.
+> Égua, vaga nova! Rastreador de vagas de emprego de **qualquer área e nível** (do estágio ao sênior) que busca vagas toda manhã, avisa só das que combinam com você e organiza suas candidaturas num quadro Kanban.
 
 [![CI](https://github.com/Ryankksd/eguavagas/actions/workflows/ci.yml/badge.svg)](https://github.com/Ryankksd/eguavagas/actions/workflows/ci.yml)
 **[⬇️ Baixar a última versão (.zip)](https://github.com/Ryankksd/eguavagas/releases/latest)**
@@ -29,7 +29,7 @@ Projeto de portfólio feito com **Next.js 16 (App Router)**, **TypeScript**, **P
   - **13 repositórios de vagas** das comunidades tech no **GitHub** (front-end, back-end, Java, PHP, dados, mobile, QA, UX…);
   - **Sites das empresas**: páginas de carreira de VTEX, Stone, C6 Bank, Inter, XP, BTG, EBANX, QuintoAndar, Wellhub, CI&T e outras, via APIs públicas do **Greenhouse** e do **Lever**;
   - **Adzuna** (opcional, chave grátis), que junta vagas de vários sites de emprego.
-- **Filtros por pessoa**: palavras-chave, palavras a excluir, nível (estágio/júnior/trainee), modalidade, cidades aceitas para presencial/híbrido (remoto passa sempre) e fontes.
+- **Filtros por pessoa**: palavras-chave, palavras a excluir, nível (estágio, trainee, júnior, pleno, sênior, especialista/gestão; nenhum marcado = todos), modalidade, cidades aceitas para presencial/híbrido (remoto passa sempre) e fontes.
 - Ao salvar os filtros, **já mostra as vagas dos últimos 7 dias** que combinam.
 - **Notificações**: push no navegador (Web Push, no computador ou no celular), **e-mail diário** com o resumo (desligável) e aba **"Novas"**.
 - **Lista de vagas** com selo "Nova", fonte, empresa, modalidade, nível e data, e as ações *Abrir*, *Salvar*, *Já me candidatei* e *Descartar*. Tem filtros rápidos.
@@ -238,6 +238,8 @@ O workflow `.github/workflows/busca-diaria.yml` chama a rota de busca. Para usá
 
 ## 🧠 Decisões técnicas
 
+- **Nível detectado pelo título.** Quando a fonte não informa o nível, regras simples (`src/lib/sources/detect.ts`) leem o título, do mais alto para o mais baixo: "Analista Júnior/Pleno" conta como pleno. Sem pista nenhuma, a vaga fica como "Não informado".
+- **Busca na Gupy com termos amplos.** A API exige um termo de busca, então além das palavras dos usuários o site sempre busca termos gerais (níveis e cargos comuns como analista, assistente, vendedor), para cobrir qualquer área.
 - **Só APIs públicas.** A Gupy tem um endpoint público de busca (`portal.gupy.io/api/job-search/jobs`) e os repositórios de vagas usam a API de Issues do GitHub, com as **labels** (Júnior, Estágio, Remoto…) servindo de dados estruturados. Nada de scraping de LinkedIn ou Indeed, que viola os termos de uso.
 - **Por que não tem LinkedIn?** O LinkedIn não tem API pública de vagas e proíbe scraping nos termos de uso. Em vez disso, o site usa as APIs que as próprias empresas publicam para divulgar vagas (Greenhouse e Lever) e um agregador com API oficial (Adzuna).
 - **Sites das empresas com filtro de país e de data.** As páginas de carreira listam vagas do mundo todo e vagas abertas há anos; o site só guarda as do Brasil e publicadas nos últimos 30 dias.

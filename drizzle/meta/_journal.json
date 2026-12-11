@@ -15,6 +15,13 @@
       "when": 1796939295158,
       "tag": "0001_novas_fontes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796950287678,
+      "tag": "0002_todos_os_niveis",
+      "breakpoints": true
     }
   ]
 }

@@ -10,15 +10,20 @@ describe("detectLevel", () => {
     ["Desenvolvedor Júnior", "junior"],
     ["Dev Jr. Front-end", "junior"],
     ["Junior QA Engineer", "junior"],
-    ["Desenvolvedor Pleno", "outro"],
-    ["Senior Backend Engineer", "outro"],
+    ["Jovem Aprendiz Administrativo", "estagio"],
+    ["Desenvolvedor Pleno", "pleno"],
+    ["Analista Júnior/Pleno", "pleno"],
+    ["Senior Backend Engineer", "senior"],
+    ["Analista Sr. de Dados", "senior"],
+    ["Coordenadora de Enfermagem", "especialista"],
+    ["Tech Lead Java", "especialista"],
     ["Analista de Sistemas", "outro"],
   ])("%s -> %s", (title, expected) => {
     expect(detectLevel(title)).toBe(expected);
   });
 
   it("sênior vence júnior quando aparecem os dois", () => {
-    expect(detectLevel("Dev Sênior (mentor de júniores)")).toBe("outro");
+    expect(detectLevel("Dev Sênior (mentor de júniores)")).toBe("senior");
   });
 
   it("não confunde PL/SQL com pleno", () => {

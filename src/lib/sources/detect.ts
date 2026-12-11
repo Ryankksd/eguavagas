@@ -8,9 +8,11 @@ import { normalizeText } from "@/lib/text";
  */
 
 const LEVEL_RULES: [JobLevel, RegExp][] = [
-  // Vagas pleno/sênior/especialista não são júnior, mesmo citando "júnior" no texto.
-  ["outro", /\b(senior|sr|pleno|especialista|lead|lider|head|staff|principal|coordenador|gerente|cto)\b/],
-  ["estagio", /\b(estagio|estagiari[oa]s?|intern|internship)\b/],
+  // Do nível mais alto para o mais baixo: "Analista Júnior/Pleno" conta como pleno.
+  ["especialista", /\b(especialista|specialist|lead|tech lead|lider|lideranca|head|staff|principal|coordenador[a]?|gerente|manager|diretor[a]?|director|cto|supervisor[a]?)\b/],
+  ["senior", /\b(senior|sr)\b/],
+  ["pleno", /\b(pleno|mid[- ]level)\b/],
+  ["estagio", /\b(estagio|estagiari[oa]s?|intern|internship|aprendiz)\b/],
   ["trainee", /\btrainee\b/],
   ["junior", /\b(junior|jr\.?|entry[- ]level|iniciante)\b/],
 ];

@@ -23,7 +23,7 @@ describe("normalizeGreenhouse", () => {
       company: "EBANX",
       city: "Curitiba",
       modality: "presencial", // "Curitiba | On-site"
-      level: "outro",
+      level: "especialista",
     });
     expect(job?.externalId).toMatch(/^greenhouse:ebanx:\d+$/);
     expect(job?.publishedAt).toBeInstanceOf(Date);
@@ -51,7 +51,7 @@ describe("normalizeLever", () => {
 
   it("limpa o código interno do título e usa workplaceType", () => {
     const job = jobs.find((j) => j.title === "Senior AI Engineer");
-    expect(job).toMatchObject({ source: "empresas", company: "CI&T", modality: "remoto", level: "outro", city: null });
+    expect(job).toMatchObject({ source: "empresas", company: "CI&T", modality: "remoto", level: "senior", city: null });
     expect(job?.externalId).toMatch(/^lever:ciandt:/);
   });
 

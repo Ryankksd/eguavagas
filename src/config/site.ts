@@ -8,9 +8,9 @@ export const siteConfig = {
   name: "ÉguaVagas",
   /** Versão sem acento/espaços, usada em slugs, chaves e nomes técnicos. */
   slug: "eguavagas",
-  tagline: "Égua, vaga nova! Estágio e júnior todo dia, no computador ou no celular.",
+  tagline: "Égua, vaga nova! Vagas de qualquer área e nível, todo dia, no computador ou no celular.",
   description:
-    "Site que rastreia vagas de estágio e júnior: busca vagas toda manhã, avisa por notificação e e-mail e organiza suas candidaturas num quadro Kanban.",
+    "Site que rastreia vagas de emprego de qualquer área e nível, do estágio ao sênior: busca vagas toda manhã, avisa por notificação e e-mail e organiza suas candidaturas num quadro Kanban.",
   locale: "pt-BR",
   /** Cor principal (barra do navegador no celular e ícones). */
   themeColor: "#7c3aed",

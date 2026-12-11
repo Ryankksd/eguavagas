@@ -60,7 +60,7 @@ async function main() {
     { source: "remotive", title: "Junior QA Engineer", company: "Amazon River Apps", modality: "remoto", level: "junior", summary: "Remote, English required. Cypress/Playwright.", publishedAt: daysAgo(1) },
     { source: "remotive", title: "Junior Support Engineer", company: "Jambu Cloud", modality: "remoto", level: "junior", summary: "Customer support for a SaaS product.", publishedAt: daysAgo(4) },
     { source: "gupy", title: "Estágio em Dados", company: "Castanha Analytics", city: "Belém", state: "PA", modality: "hibrido", level: "estagio", summary: "SQL, Python e Power BI.", publishedAt: daysAgo(5) },
-    { source: "gupy", title: "Desenvolvedor Pleno Java", company: "Carimbó Sistemas", city: "Belém", state: "PA", modality: "presencial", level: "outro", summary: "Vaga pleno (não combina com os filtros).", publishedAt: daysAgo(1) },
+    { source: "gupy", title: "Desenvolvedor Pleno Java", company: "Carimbó Sistemas", city: "Belém", state: "PA", modality: "presencial", level: "pleno", summary: "Java, Spring e microsserviços.", publishedAt: daysAgo(1) },
   ];
 
   const jobs = await db
